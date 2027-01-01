@@ -14,7 +14,7 @@ Official sources:
 ### Automated checks now in CI
 
 1. **1 January 2027 daily Moon reference:** Chitra ends at 17:30 IST, Swati follows, and Moon is in Tula at the published sunrise. The candidate crossing was previously measured 36.094 seconds before the published time.
-2. **Six published planetary transitions:** Sun Revati→Ashwini (31 March 2026); Jupiter nakshatra 8→9 (18 June 2026), 9→10 (18/19 August 2026), and 10→9 retrograde (24/25 January 2027); Saturn 27→26 retrograde (9 October 2026) and 26→27 direct (8 February 2027). CI calculates the candidate transition and checks it against the published IST time within 15 minutes.
+2. **Nine published planetary transitions:** Sun nakshatra 26→27 (31 March 2026) and 27→1 (14 April 2026); Jupiter 7→8 (18 June 2026), 8→9 (18/19 August 2026), 9→10 (31 October 2026), and 10→9 retrograde (24/25 January 2027); Saturn 26→27 (17 May 2026), 27→26 retrograde (9 October 2026), and 26→27 direct (8 February 2027). CI calculates the candidate transition and checks it against the published IST time within 15 minutes.
 3. **Candidate boundary diagnostics:** 47 transitions (4 rashi, 8 nakshatra, 35 pada) in selected 2025 windows, bisected to 100 ms. These are candidate diagnostics, not official reference events.
 
 The Panchang states that nakshatra ending times are geocentric and applicable at all places. Its event times are IST. Entries beyond 24:00 are interpreted on the following civil date.
