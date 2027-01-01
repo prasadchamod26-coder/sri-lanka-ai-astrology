@@ -27,7 +27,7 @@ The runner writes `results/latest.json`. It records UTC instants derived from sy
 - Sidereal zodiac, Lahiri ayanamsa.
 - Geocentric ecliptic longitude using `SEFLG_SWIEPH | SEFLG_SIDEREAL | SEFLG_SPEED`.
 - Mean and true lunar nodes are reported separately.
-- Ascendant is computed from the vector's UTC instant and coordinates in sidereal mode. Swiss Ephemeris' documented Placidus house call is used only to obtain the ascendant; house cusps are not compared.
+- Ascendant is computed from the vector's UTC instant and coordinates in sidereal mode. Swiss Ephemeris' documented whole-sign house code is used; only the ascendant is compared, not the house cusps.
 - The report records the Python binding and Swiss Ephemeris library versions, settings and daily motion.
 - Angular differences are shortest-arc degrees. They are comparison diagnostics, not accuracy scores by themselves.
 
