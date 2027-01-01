@@ -6,11 +6,27 @@ import { requireUnambiguousUtc, runTimezoneSelfTests } from "./timezone.mjs";
 const vectors = JSON.parse(await readFile(new URL("./vectors.json", import.meta.url), "utf8"));
 runTimezoneSelfTests();
 
-function pickLongitude(obj) {
+const RASHI_INDEX = new Map([
+  ["Aries",0],["Taurus",1],["Gemini",2],["Cancer",3],["Leo",4],["Virgo",5],
+  ["Libra",6],["Scorpio",7],["Sagittarius",8],["Capricorn",9],["Aquarius",10],["Pisces",11]
+]);
+function normalizeLongitude(obj) {
   for (const key of ["siderealLongitude", "siderealLon", "longitude", "eclipticLongitude"]) {
-    if (Number.isFinite(obj?.[key])) return obj[key];
+    if (Number.isFinite(obj?.[key])) return ((obj[key] % 360) + 360) % 360;
+  }
+  const sign = obj?.rashiName ?? obj?.rashi?.name;
+  const signIndex = RASHI_INDEX.get(sign);
+  const degree = Number(obj?.degree ?? obj?.rashiDeg);
+  const minute = Number(obj?.minute ?? 0);
+  if (signIndex !== undefined && Number.isFinite(degree) && Number.isFinite(minute)) {
+    return signIndex * 30 + degree + minute / 60;
   }
   return null;
+}
+function angularDifference(a,b) {
+  if (!Number.isFinite(a) || !Number.isFinite(b)) return null;
+  const d = Math.abs(a-b) % 360;
+  return Math.min(d,360-d);
 }
 function safe(value) {
   return JSON.parse(JSON.stringify(value, (_k,v) => v instanceof Date ? v.toISOString() : v));
@@ -24,9 +40,9 @@ for (const input of vectors.cases) {
   try {
     const chart = getKundli(date, observer, { ayanamsa: "lahiri", houseSystem: "whole_sign" });
     prisri = {
-      ascendant: safe(chart.ascendant),
+      ascendant: { longitude: normalizeLongitude(chart.ascendant), rashiName: chart.ascendant?.rashiName ?? chart.ascendant?.rashi?.name ?? null, degree: chart.ascendant?.degree ?? null, minute: chart.ascendant?.minute ?? null, keys: Object.keys(chart.ascendant ?? {}) },
       planets: Object.fromEntries(Object.entries(chart.planets ?? {}).map(([name,p]) => [name, {
-        longitude: pickLongitude(p), rashiName: p.rashiName ?? p.rashi?.name ?? null,
+        longitude: normalizeLongitude(p), rashiName: p.rashiName ?? p.rashi?.name ?? null,
         degree: p.degree ?? null, minute: p.minute ?? null,
         nakshatra: p.nakshatra ?? null, keys: Object.keys(p ?? {})
       }]))
@@ -49,7 +65,15 @@ for (const input of vectors.cases) {
   } catch (error) {
     lightweight = { error: String(error) };
   }
-  results.push({ id: input.id, localDateTime: input.localDateTime, timezone: input.timezone, utc, place: input.place, coordinates: [input.latitude,input.longitude], prisri, vedicEphemeris: lightweight });
+  const comparisons = {};
+  if (!prisri.error && !lightweight.error) {
+    comparisons.ascendantDeltaDegrees = angularDifference(prisri.ascendant?.longitude, lightweight.ascendant?.longitude);
+    comparisons.planets = {};
+    for (const name of Object.keys(lightweight.planets ?? {})) {
+      comparisons.planets[name] = angularDifference(prisri.planets?.[name]?.longitude, lightweight.planets[name]?.longitude);
+    }
+  }
+  results.push({ id: input.id, localDateTime: input.localDateTime, timezone: input.timezone, utc, place: input.place, coordinates: [input.latitude,input.longitude], prisri, vedicEphemeris: lightweight, pairwiseDifferencesDegrees: comparisons });
 }
 const report = {
   schemaVersion: 1, generatedAt: new Date().toISOString(),
