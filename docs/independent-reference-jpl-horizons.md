@@ -1,44 +1,42 @@
-# NASA/JPL Horizons: independent calculation-path cross-check
+# Independent reference research: official Indian ephemerides and JPL
 
-## Scope and important limitation
+## Preferred independent published reference
 
-NASA/JPL Horizons can provide a separate astronomy calculation-service output for geocentric planetary positions. It is useful for checking time handling, coordinate transformations, apparent-position conventions and the correctness of our API parsing.
+The India Meteorological Department's Positional Astronomy Centre publishes the **Indian Astronomical Ephemeris (IAE)** annually. Its official description says it contains positions of the Sun, Moon and planets in different astronomical coordinate systems, with the standard reference system at J2000.5 and ephemeris argument in terrestrial time.
 
-**It is not an independent underlying ephemeris dataset from Swiss Ephemeris.** Swiss Ephemeris 3 documents that its default compressed planetary ephemeris is based on JPL DE441. The current JPL Horizons manual states that its planetary calculations use DE440/441, with DE441 as the long-term solution. Therefore, agreement between the two is not independent evidence that the underlying planetary observations or dynamical solution are correct.
+The same centre publishes the **Rashtriya Panchang**, which includes tithi, nakshatra, yoga, karana, nirayana longitudes and planetary/rashi/nakshatra transit information. Its official explanation says nakshatra end times are geocentric and apply to all locations, with times given in IST. It documents an ayanamsa origin of 23°15′00″ at 0h on 21 March 1956 and describes variable ayanamsa use for nakshatra calculations.
 
-This cross-check must be described as an independent calculation path using overlapping JPL ephemeris data, not as a second independent astronomical source.
+Sources:
+- IAE: https://packolkata.imd.gov.in/iae.php
+- Rashtriya Panchang preface: https://packolkata.imd.gov.in/panchang/en/preface
+- Rashtriya Panchang explanation: https://packolkata.imd.gov.in/panchang/en/explanation
+- Current daily Panchang reference: https://packolkata.imd.gov.in/panchang/en
 
-## Candidate query configuration
+## Implemented single-day cross-check
 
-- API documentation: https://ssd-api.jpl.nasa.gov/doc/horizons.html
-- Observer table: `EPHEM_TYPE='OBSERVER'`
-- Geocenter: `CENTER='500@399'`
-- Quantity 31: observer ecliptic longitude and latitude
-- Targets: Sun 10, Moon 301, Mercury 199, Venus 299, Mars 499, Jupiter 599, Saturn 699
-- Use explicit UTC/UT Julian dates for each synthetic input, decimal-degree output and extra precision.
+`official-panchang-reference.mjs` checks the official daily data for 1 January 2027:
+- Chitra nakshatra ends at 17:30 IST.
+- Swati follows Chitra.
+- Moon is in Tula at the published sunrise time (06:42 IST).
+- The candidate calculates the Chitra-to-Swati crossing and compares it to the published end time with a two-minute tolerance.
 
-## Required frame reconciliation
+The Panchang explicitly says these nakshatra ending times are geocentric and applicable to all places. The check uses the official central station coordinates only for reproducibility; geocentric planetary longitude and nakshatra are not local-horizon quantities.
 
-Horizons quantity 31 reports apparent ecliptic coordinates in its documented reference frame. Do not compare its tropical longitude directly to a Lahiri sidereal longitude. Before enabling automated comparison:
+This is one official reference point. It is not enough to certify the entire engine. The official Panchang's ayanamsa definition must be reconciled with the exact Lahiri variant selected in the software before expanding to a large benchmark set. Its published documents are copyrighted by the Government of India; obtain permission or confirm reuse terms before copying substantial tables into the repository or product.
 
-1. Preserve raw Horizons tropical longitude and latitude.
-2. Confirm the exact Horizons reference plane, equinox, precession/nutation model, light-time, aberration and time-scale settings.
-3. Compare tropical apparent coordinates first, matching the Horizons true-of-date IAU 1976/1980 frame where possible.
-4. Record the documented residual introduced by differing precession/nutation models if the Swiss compressed ephemeris cannot reproduce the exact Horizons mode.
-5. Only then derive and compare Lahiri sidereal coordinates, keeping the ayanamsa definition explicit.
+## NASA/JPL Horizons: calculation-path check only
 
-The Swiss Ephemeris manual describes this comparison methodology and documents the frame differences between its modern IAU models and Horizons' IAU 1976/1980 apparent-of-date frame.
+Horizons provides a separate calculation-service output, but not an independent underlying ephemeris dataset from Swiss Ephemeris. Swiss Ephemeris 3's default compressed ephemeris is based on JPL DE441; the current Horizons manual says its planetary calculations use DE440/441. Horizons is still useful for checking time conversion and coordinate-frame transformations, but agreement does not independently validate the shared JPL dynamical solution.
 
-## What is still needed for genuine independent validation
+- Horizons API: https://ssd-api.jpl.nasa.gov/doc/horizons.html
+- Horizons manual: https://ssd.jpl.nasa.gov/horizons/manual.html
+- Swiss Ephemeris 3: https://www.astro.com/swisseph/swisseph3.pdf
 
-A genuinely independent published ephemeris/reference set is still required. Candidate sources include a separately published Astronomical Almanac or Indian Astronomical Ephemeris reference table with documented time scale, coordinate frame and Lahiri convention. A source should not be accepted merely because it is another website or software package if it reuses the same DE441 data.
+## Remaining independent validation
 
-## Boundary events
-
-`boundary-events.mjs` locates candidate rashi, nakshatra and pada transitions by hourly scan and bisection. It checks that the categorical value changes across the transition and that the candidate longitude is within 0.01 degrees of the expected boundary. The event times still require verification against an external reference before production acceptance.
-
-## Sources
-
-- Swiss Ephemeris 3 documentation: https://www.astro.com/swisseph/swisseph3.pdf — sections 2.1.1–2.1.3 and Appendix 8.3.
-- JPL Horizons manual: https://ssd.jpl.nasa.gov/horizons/manual.html — reference frames and long-term ephemerides.
-- JPL DE440/DE441 announcement: https://ssd.jpl.nasa.gov/announcements/an20210412a.html
+1. Obtain permission/reuse terms for official IAE/Rashtriya Panchang tables.
+2. Select multiple published dates across 1900–2026 and capture exact Sun/Moon/planet longitudes or nakshatra ending times.
+3. Reconcile IAE reference epoch, terrestrial time, ayanamsa variant, nutation and coordinate frame.
+4. Compare rashi, nakshatra/pada and selected longitudes with the JS candidates.
+5. Independently verify ascendant/houses using a source that publishes location-dependent chart geometry.
+6. Keep all external reference data in test-only fixtures; never expose user birth data to the reference service.

@@ -34,6 +34,9 @@ jobs:
       - name: Validate transition brackets
         working-directory: benchmarks
         run: node --test boundary-events.test.mjs
+      - name: Check official Rashtriya Panchang reference date
+        working-directory: benchmarks
+        run: node official-panchang-reference.mjs
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -53,5 +56,6 @@ jobs:
           path: |
             benchmarks/results/latest.json
             benchmarks/results/boundary-events.json
+            benchmarks/results/official-panchang-reference.json
           if-no-files-found: error
           retention-days: 14
