@@ -87,14 +87,19 @@ def main() -> None:
         candidate_tropical = float(item["candidateTropicalLongitudeAtPublished"])
         candidate_sidereal = float(item["candidateSiderealLongitudeAtPublished"])
         swiss_tropical_values, _ = swe.calc_ut(jd_published, BODY_IDS[item["body"]], swe.SEFLG_SWIEPH | swe.SEFLG_SPEED)
+        swiss_tropical_nonut_values, _ = swe.calc_ut(
+            jd_published, BODY_IDS[item["body"]], swe.SEFLG_SWIEPH | swe.SEFLG_SPEED | swe.SEFLG_NONUT
+        )
         swiss_sidereal_values, _ = swe.calc_ut(jd_published, BODY_IDS[item["body"]], FLAGS)
         swiss_sidereal_nonut_values, _ = swe.calc_ut(
             jd_published, BODY_IDS[item["body"]], FLAGS | swe.SEFLG_NONUT
         )
         swiss_tropical = float(swiss_tropical_values[0] % 360.0)
+        swiss_tropical_nonut = float(swiss_tropical_nonut_values[0] % 360.0)
         swiss_sidereal = float(swiss_sidereal_values[0] % 360.0)
         swiss_sidereal_nonut = float(swiss_sidereal_nonut_values[0] % 360.0)
         tropical_delta_arcseconds = ((candidate_tropical - swiss_tropical + 180.0) % 360.0 - 180.0) * 3600.0
+        tropical_nonut_delta_arcseconds = ((candidate_tropical - swiss_tropical_nonut + 180.0) % 360.0 - 180.0) * 3600.0
         sidereal_delta_arcseconds = ((candidate_sidereal - swiss_sidereal + 180.0) % 360.0 - 180.0) * 3600.0
         sidereal_nonut_delta_arcseconds = ((candidate_sidereal - swiss_sidereal_nonut + 180.0) % 360.0 - 180.0) * 3600.0
         results.append({
@@ -113,6 +118,8 @@ def main() -> None:
             "candidateTropicalLongitudeAtPublished": candidate_tropical,
             "swissTropicalLongitudeAtPublished": swiss_tropical,
             "candidateMinusSwissTropicalArcseconds": tropical_delta_arcseconds,
+            "swissTropicalNoNutationLongitude": swiss_tropical_nonut,
+            "candidateMinusSwissTropicalNoNutationArcseconds": tropical_nonut_delta_arcseconds,
             "candidateSiderealLongitudeAtPublished": candidate_sidereal,
             "swissSiderealLongitudeAtPublished": swiss_sidereal,
             "candidateMinusSwissSiderealArcseconds": sidereal_delta_arcseconds,
@@ -148,6 +155,7 @@ def main() -> None:
               "Swiss-official(s)=", item["swissMinusOfficialSeconds"],
               "ayanamsa-delta(arcsec)=", item["candidateMinusSwissAyanamsaArcseconds"],
               "tropical-delta(arcsec)=", item["candidateMinusSwissTropicalArcseconds"],
+              "tropical-no-nutation-delta(arcsec)=", item["candidateMinusSwissTropicalNoNutationArcseconds"],
               "sidereal-delta(arcsec)=", item["candidateMinusSwissSiderealArcseconds"],
               "sidereal-no-nutation-delta(arcsec)=", item["candidateMinusSwissSiderealNoNutationArcseconds"])
 
