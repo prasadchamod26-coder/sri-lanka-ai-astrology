@@ -6,11 +6,14 @@ The harness captures two JavaScript candidates, compares them with an isolated S
 
 ```sh
 npm install
+npm install
 npm test
+npm run license:audit
 npm run benchmark
 node boundary-events.mjs
 node --test boundary-events.test.mjs
 node official-panchang-reference.mjs
+node official-planetary-transits.mjs
 python -m pip install -r requirements-reference.txt
 python swiss_reference.py
 python -m unittest test_swiss_reference.py
@@ -44,3 +47,4 @@ There are 43 synthetic Sri Lankan inputs spanning 1900–2026 and 12 city coordi
 5. Package and transitive dependency licence audit.
 6. Broader official IAE/Rashtriya Panchang benchmark set with exact ayanamsa, time-scale and coordinate conventions documented.
 7. Only then select a replaceable production calculation adapter.
+\n## Licence decisions\n\nThe calculation candidates currently have permissive ISC/MIT licences suitable for commercial use when notices are preserved. Swiss Ephemeris remains a CI-only reference under its AGPL/commercial dual licence. The official Panchang is a government publication; only small factual event values are retained in tests, not copied tables. Full inventory: `docs/third-party-licenses.md`.\n
