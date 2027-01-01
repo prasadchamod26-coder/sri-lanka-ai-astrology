@@ -28,6 +28,12 @@ jobs:
       - name: Capture JavaScript candidate outputs
         working-directory: benchmarks
         run: npm run benchmark
+      - name: Locate exact rashi, nakshatra and pada transitions
+        working-directory: benchmarks
+        run: node boundary-events.mjs
+      - name: Validate transition brackets
+        working-directory: benchmarks
+        run: node --test boundary-events.test.mjs
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -44,6 +50,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: astrology-engine-benchmark
-          path: benchmarks/results/latest.json
+          path: |
+            benchmarks/results/latest.json
+            benchmarks/results/boundary-events.json
           if-no-files-found: error
           retention-days: 14

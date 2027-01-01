@@ -1,56 +1,43 @@
-# Phase 3 — expanded calculation benchmark harness
+# Phase 3 — astrology calculation benchmark
 
-This folder captures deterministic outputs from two JavaScript candidates and compares each against an isolated Swiss Ephemeris reference. It does **not** select a production engine.
+The harness captures two JavaScript candidates, compares them with an isolated Swiss Ephemeris reference, and locates candidate rashi/nakshatra/pada transitions. No production engine is approved.
 
 ## Run
 
 ```sh
-cd benchmarks
 npm install
 npm test
 npm run benchmark
+node boundary-events.mjs
+node --test boundary-events.test.mjs
 python -m pip install -r requirements-reference.txt
 python swiss_reference.py
 python -m unittest test_swiss_reference.py
 ```
 
-The runner writes `results/latest.json`. The matrix now contains 40+ synthetic Sri Lankan inputs spanning 1900–2026, 12 Sri Lankan city coordinates, leap dates, midnight-adjacent times, the 1996–2006 historical UTC+06:00 period, the April 2006 offset transition, and seasonal/nakshatra/sign boundary sampling windows. The boundary windows are sampling cases, not assertions that an exact transition occurs at those timestamps.
-
-## Candidate scope
-
-- `@prisri/jyotish@1.1.15`: Vedic chart API; ISC package metadata; depends on Astronomy Engine.
-- `vedic-ephemeris` (MIT; pinned to source commit `e7db9a8`): lightweight Lahiri planetary-position implementation. The pinned source does **not** export the README-documented `getAscendant`; ascendant comparison is therefore not claimed for this candidate.
-- `pyswisseph3==3.2.1` / Swiss Ephemeris 3: independent CI reference only. It is dual-licensed under AGPL-3.0-or-later or the Swiss Ephemeris Professional License. It is isolated to the benchmark workflow and is **not** bundled into the website or production application. Commercial production use requires a separate licence review and decision.
+There are 43 synthetic Sri Lankan inputs spanning 1900–2026 and 12 city coordinates. The boundary harness scans selected 2025 Sun and Moon windows and bisects detected 30° rashi, 13°20′ nakshatra and 3°20′ pada transitions to 100 ms, then checks classification on either side.
 
 ## Reference conventions
 
-- Sidereal zodiac, Lahiri ayanamsa.
-- Geocentric ecliptic longitude using `SEFLG_SWIEPH | SEFLG_SIDEREAL | SEFLG_SPEED`.
-- Mean and true lunar nodes are reported separately. Mean Ketu is derived as mean Rahu + 180°; it is never compared directly to true Rahu.
-- Swiss reference ascendant is computed from the vector UTC instant and coordinates in sidereal mode using whole-sign house code; only the ascendant is compared, not house cusps.
-- Both JavaScript candidates now receive explicit Swiss comparisons for Sun, Moon, Mercury, Venus, Mars, Jupiter, Saturn, mean Rahu/Ketu and true Rahu. Ascendant is compared only where candidate output supports it.
-- Angular differences are shortest-arc degrees. They are diagnostics, not accuracy scores by themselves.
+- Swiss Ephemeris 3, Lahiri sidereal, geocentric ecliptic longitude.
+- Mean and true lunar nodes are distinct; mean Ketu = mean Rahu + 180°.
+- Swiss Ephemeris is CI-only and dual-licensed AGPL-3.0-or-later or Professional License; commercial use requires legal review.
+- JPL Horizons is documented as a second source candidate, but quantity 31 frame conventions must be reconciled before numerical parity tests. See `docs/independent-reference-jpl-horizons.md`.
 
-## Important limits
+## Limitations
 
-- `vectors.json` contains synthetic inputs, not authoritative expected astrology positions.
-- The Swiss reference is independent of the current JavaScript candidate dependency tree, but still needs a second independently prepared reference set or qualified review before production acceptance.
-- For discrepancies, first confirm time, coordinate frame, ayanamsa, node convention and ephemeris flags. A null delta means the candidate does not expose that body in a recognized shape; it is not a zero error.
-- The CI reference dependency is AGPL/professional dual-licensed. Keep it isolated from the production bundle; obtain qualified legal review before commercial deployment.
-- No user birth details are sent to a server. All vectors are synthetic public city/time test inputs.
+- Synthetic inputs are not authoritative expected charts.
+- Candidate-driven boundary events are diagnostics, not independent certification.
+- No user birth details are sent to a server.
+- No production code or public website uses the Swiss reference.
+- This work does not validate astrology as a scientific predictive method.
 
-## Time-zone coverage
+## Production acceptance gates
 
-The helper resolves local wall-clock input using the runtime IANA time-zone database and rejects nonexistent or ambiguous local times. Tests include Sri Lanka's historical UTC+06:00 period and the 2006 repeated half-hour wall-clock interval. It does not hard-code today's offset.
-
-## Acceptance gates before engine selection
-
-1. CI tests pass on supported Node and Python versions.
-2. All vectors have reproducible independent reference outputs.
-3. Planetary longitudes, ascendant, nakshatra/pada, node convention and house system meet documented tolerances.
-4. Boundary, leap-day, historical timezone and missing/ambiguous-time behavior is verified.
-5. Exact source commits, package tarballs, transitive dependency licences and commercial-use implications are reviewed.
-6. A second reference dataset or qualified software review confirms conventions and selected vectors.
-7. Only after these gates, select an engine and implement a replaceable adapter.
-
-Astrology interpretations remain cultural/traditional content, not scientifically validated predictions.
+1. Stable CI and reproducible reference outputs.
+2. Independent planetary and ascendant comparisons within documented tolerances.
+3. Independently verified rashi/nakshatra/pada transition times.
+4. Historical timezone, leap-day and ambiguous/nonexistent local-time coverage.
+5. Package and transitive dependency licence audit.
+6. Second independent reference or qualified software review.
+7. Only then select a replaceable production calculation adapter.

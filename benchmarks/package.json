@@ -3,8 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test",
-    "benchmark": "node run.mjs"
+    "test": "node --test timezone.test.mjs",
+    "benchmark": "node run.mjs",
+    "test:boundaries": "node --test boundary-events.test.mjs"
   },
   "dependencies": {
     "@prisri/jyotish": "1.1.15",
