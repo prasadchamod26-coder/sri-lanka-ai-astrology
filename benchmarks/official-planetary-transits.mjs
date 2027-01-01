@@ -1,0 +1,61 @@
+import assert from "node:assert/strict";
+import {writeFile} from "node:fs/promises";
+import {getKundli,Observer} from "@prisri/jyotish";
+
+// Published transit times from the IMD Rashtriya Panchang 2026–27,
+// "Transits of Sun and Planets into Nakshatras".
+// Times are IST; only short factual event values are retained here.
+const source="https://packolkata.imd.gov.in/panchang/en/transist_nakshatra";
+const observer=new Observer(23.1833,82.5,0);
+const events=[
+  {id:"sun-revati-ashwini-2026",body:"Sun",date:"2026-03-31",time:"20:10",from:27,to:1},
+  {id:"jupiter-08-09-2026",body:"Jupiter",date:"2026-06-18",time:"21:02",from:8,to:9},
+  {id:"jupiter-09-10-2026",body:"Jupiter",date:"2026-08-18",time:"27:12",from:9,to:10},
+  {id:"jupiter-10-09-retro-2027",body:"Jupiter",date:"2027-01-24",time:"25:32",from:10,to:9},
+  {id:"saturn-27-26-retro-2026",body:"Saturn",date:"2026-10-09",time:"20:53",from:27,to:26},
+  {id:"saturn-26-27-direct-2027",body:"Saturn",date:"2027-02-08",time:"07:51",from:26,to:27}
+];
+const norm=x=>((x%360)+360)%360;
+const nakIndex=longitude=>Math.floor(norm(longitude)/(360/27))+1;
+function parseIst(date,time){
+  let [hour,minute]=time.split(":").map(Number);
+  const extraDays=Math.floor(hour/24);
+  hour%=24;
+  return Date.parse(date+"T"+String(hour).padStart(2,"0")+":"+String(minute).padStart(2,"0")+":00+05:30")+extraDays*86400000;
+}
+function indexAt(body,ms){
+  const chart=getKundli(new Date(ms),observer,{ayanamsa:"lahiri",houseSystem:"whole_sign"});
+  const planet=chart.planets?.[body];
+  if(!planet||!Number.isFinite(planet.longitude)) throw new Error("Missing longitude for "+body);
+  return nakIndex(planet.longitude);
+}
+const results=[];
+for(const event of events){
+  const publishedMs=parseIst(event.date,event.time);
+  let lo=publishedMs-3*3600000,hi=publishedMs+3*3600000;
+  assert.equal(indexAt(event.body,lo),event.from,event.id+": wrong nakshatra before published transition");
+  assert.equal(indexAt(event.body,hi),event.to,event.id+": wrong nakshatra after published transition");
+  while(hi-lo>1000){
+    const mid=Math.floor((lo+hi)/2);
+    if(indexAt(event.body,mid)===event.from) lo=mid;
+    else hi=mid;
+  }
+  const crossingMs=Math.floor((lo+hi)/2);
+  const deltaSeconds=(crossingMs-publishedMs)/1000;
+  assert(Math.abs(deltaSeconds)<=900,event.id+": candidate differs from official transition by "+deltaSeconds+" seconds");
+  results.push({
+    id:event.id,body:event.body,fromNakshatraIndex:event.from,toNakshatraIndex:event.to,
+    publishedIst:new Date(publishedMs).toISOString(),candidateUtc:new Date(crossingMs).toISOString(),
+    differenceSeconds:deltaSeconds,toleranceSeconds:900,status:"pass"
+  });
+}
+const report={
+  schemaVersion:1,source,sourceTitle:"India Meteorological Department — Rashtriya Panchang 2026–27",
+  method:"Candidate Lahiri geocentric sidereal longitude converted to 27 equal nakshatra sectors; transition bisected to 1 second.",
+  convention:"Official IMD transit table times are IST; entries above 24:00 are normalized to the following civil date.",
+  toleranceSeconds:900,results,
+  summary:{tested:results.length,passed:results.filter(x=>x.status==="pass").length,failed:0},
+  limitation:"This validates six published planetary nakshatra transitions only. It does not certify all longitudes, ascendant, houses, divisional charts or predictive interpretations."
+};
+await writeFile(new URL("./results/official-planetary-transits.json",import.meta.url),JSON.stringify(report,null,2)+"\n");
+console.log("Official IMD planetary transit checks:",report.summary);
