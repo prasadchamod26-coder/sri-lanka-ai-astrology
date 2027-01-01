@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Generate independent Swiss Ephemeris 3 reference positions for synthetic vectors."""
+"""Generate independent Swiss Ephemeris 3 reference positions and compare candidates."""
 from __future__ import annotations
 import json
+import math
 from datetime import datetime, timezone
 from pathlib import Path
 import swisseph3 as swe
@@ -15,19 +16,54 @@ BODIES = {
     "Rahu_true": swe.SE_TRUE_NODE,
 }
 FLAGS = swe.SEFLG_SWIEPH | swe.SEFLG_SIDEREAL | swe.SEFLG_SPEED
-
+ALIASES = {
+    "Sun": ("Sun", "sun"), "Moon": ("Moon", "moon"),
+    "Mercury": ("Mercury", "mercury"), "Venus": ("Venus", "venus"),
+    "Mars": ("Mars", "mars"), "Jupiter": ("Jupiter", "jupiter"),
+    "Saturn": ("Saturn", "saturn"),
+}
 def angular_difference(a, b):
-    if a is None or b is None:
+    if a is None or b is None or not math.isfinite(float(a)) or not math.isfinite(float(b)):
         return None
-    d = abs(a - b) % 360.0
+    d = abs(float(a) - float(b)) % 360.0
     return min(d, 360.0 - d)
-
 def longitude_for(jd_ut, body):
     values, returned_flags = swe.calc_ut(jd_ut, body, FLAGS)
     if not (returned_flags & swe.SEFLG_SIDEREAL):
         raise RuntimeError(f"Swiss Ephemeris did not return sidereal coordinates for body {body}")
     return float(values[0] % 360.0), float(values[3])
-
+def candidate_longitude(candidate, body):
+    planets = candidate.get("planets", {}) if isinstance(candidate, dict) else {}
+    keys = ALIASES.get(body, (body, body.lower()))
+    item = next((planets[k] for k in keys if k in planets), None)
+    if isinstance(item, dict):
+        value = item.get("longitude", item.get("siderealLon", item.get("siderealLongitude")))
+        if value is not None:
+            return float(value) % 360.0
+    if body == "Rahu_mean":
+        item = next((planets[k] for k in ("Rahu", "rahu", "Rahu_mean", "RahuMean") if k in planets), None)
+        if isinstance(item, dict):
+            value = item.get("longitude", item.get("siderealLon", item.get("siderealLongitude")))
+            return float(value) % 360.0 if value is not None else None
+    if body == "Ketu_mean":
+        rahu = candidate_longitude(candidate, "Rahu_mean")
+        return (rahu + 180.0) % 360.0 if rahu is not None else None
+    return None
+def candidate_comparisons(candidate, reference_planets, reference_ascendant=None):
+    out = {}
+    for body in ("Sun", "Moon", "Mercury", "Venus", "Mars", "Jupiter", "Saturn"):
+        out[body] = angular_difference(candidate_longitude(candidate, body), reference_planets[body]["longitude"])
+    rahu = candidate_longitude(candidate, "Rahu_mean")
+    ketu = candidate_longitude(candidate, "Ketu_mean")
+    out["Rahu_mean"] = angular_difference(rahu, reference_planets["Rahu_mean"]["longitude"])
+    expected_ketu = (reference_planets["Rahu_mean"]["longitude"] + 180.0) % 360.0
+    out["Ketu_mean"] = angular_difference(ketu, expected_ketu)
+    out["Rahu_true"] = angular_difference(candidate_longitude(candidate, "Rahu_true"), reference_planets["Rahu_true"]["longitude"])
+    if reference_ascendant is not None:
+        asc = candidate.get("ascendant", {}) if isinstance(candidate, dict) else {}
+        value = asc.get("longitude") if isinstance(asc, dict) else None
+        out["Ascendant"] = angular_difference(value, reference_ascendant)
+    return out
 def main():
     report = json.loads(REPORT.read_text(encoding="utf-8"))
     swe.set_sid_mode(swe.SE_SIDM_LAHIRI, 0, 0)
@@ -40,7 +76,6 @@ def main():
         for name, body in BODIES.items():
             longitude, speed = longitude_for(jd_ut, body)
             planets[name] = {"longitude": longitude, "dailyMotionDegrees": speed}
-        # Whole-sign is the target convention; only the ascendant is compared.
         _cusps, ascmc = swe.houses_ex(
             jd_ut, float(vector["coordinates"][0]), float(vector["coordinates"][1]),
             b"W", swe.SEFLG_SIDEREAL
@@ -53,34 +88,25 @@ def main():
             "ascendantLongitude": ascendant, "planets": planets,
         }
         reference_vectors.append(reference)
-        candidate = vector.get("prisri", {})
-        candidate_planets = candidate.get("planets", {}) if isinstance(candidate, dict) else {}
-        comparisons = {}
-        aliases = {name: [name, name.lower()] for name in
-                   ("Sun", "Moon", "Mercury", "Venus", "Mars", "Jupiter", "Saturn")}
-        for ref_name, keys in aliases.items():
-            item = next((candidate_planets[k] for k in keys if k in candidate_planets), None)
-            candidate_lon = item.get("longitude") if isinstance(item, dict) else None
-            comparisons[ref_name] = angular_difference(candidate_lon, planets[ref_name]["longitude"])
-        asc = candidate.get("ascendant", {}) if isinstance(candidate, dict) else {}
-        comparisons["Ascendant"] = angular_difference(
-            asc.get("longitude") if isinstance(asc, dict) else None, ascendant
-        )
         vector["swissEphemerisReference"] = reference
-        vector["prisriVsSwissDifferenceDegrees"] = comparisons
+        vector["prisriVsSwissDifferenceDegrees"] = candidate_comparisons(
+            vector.get("prisri", {}), planets, ascendant
+        )
+        vector["vedicEphemerisVsSwissDifferenceDegrees"] = candidate_comparisons(
+            vector.get("vedicEphemeris", {}), planets
+        )
     report["reference"] = {
         "engine": "Swiss Ephemeris 3", "pythonBinding": "pyswisseph3==3.2.1",
         "libraryVersion": swe.version, "siderealMode": "Lahiri",
         "flags": ["SEFLG_SWIEPH", "SEFLG_SIDEREAL", "SEFLG_SPEED"],
-        "nodeConvention": "mean and true nodes reported separately",
+        "nodeConvention": "mean and true nodes reported separately; Ketu_mean = Rahu_mean + 180 degrees",
         "license": "AGPL-3.0-or-later OR Swiss Ephemeris Professional License",
         "purpose": "independent CI reference only; not bundled into or used by the production site",
-        "note": "A comparison baseline, not a claim that astrological interpretation is scientifically validated.",
+        "note": "A numerical comparison baseline, not proof that astrology interpretation is scientifically validated.",
         "vectors": reference_vectors,
     }
-    report["status"] = "three-way-reference-comparison; production engine not approved"
+    report["status"] = "expanded-three-way-reference-comparison; production engine not approved"
     REPORT.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Swiss Ephemeris {swe.version}: reference positions generated for {len(reference_vectors)} vectors")
-
 if __name__ == "__main__":
     main()
