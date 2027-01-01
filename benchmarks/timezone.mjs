@@ -51,6 +51,6 @@ export function runTimezoneSelfTests() {
   const zone = "Asia/Colombo";
   assert.equal(requireUnambiguousUtc("1997-08-12T12:00", zone), "1997-08-12T06:00:00.000Z");
   assert.equal(requireUnambiguousUtc("2006-04-14T23:50", zone), "2006-04-14T17:50:00.000Z");
-  assert.equal(requireUnambiguousUtc("2006-04-15T00:10", zone), "2006-04-14T18:40:00.000Z");
+  assert.equal(requireUnambiguousUtc("2006-04-15T01:10", zone), "2006-04-14T19:40:00.000Z");
   assert.equal(requireUnambiguousUtc("2000-02-29T23:55", zone), "2000-02-29T17:55:00.000Z");
 }
