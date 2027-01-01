@@ -1,16 +1,16 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "timezone": "Asia/Colombo",
   "ayanamsa": "lahiri",
   "houseSystem": "whole_sign",
-  "note": "These are deterministic input vectors, not authoritative expected astrology outputs. Populate referenceOutputs only from licensed, independently verified sources.",
+  "note": "Synthetic deterministic inputs only; not authoritative expected astrology outputs. Includes historical dates, Sri Lankan city coverage, leap days and selected seasonal/boundary windows. Boundary labels are sampling windows, not claims of exact sign or nakshatra transitions.",
   "cases": [
     {
       "id": "colombo-modern",
       "localDateTime": "2024-03-20T12:00",
       "latitude": 6.9271,
       "longitude": 79.8612,
-      "place": "Colombo",
+      "place": "colombo",
       "timezone": "Asia/Colombo"
     },
     {
@@ -18,7 +18,7 @@
       "localDateTime": "2024-06-21T05:45",
       "latitude": 9.6615,
       "longitude": 80.0255,
-      "place": "Jaffna",
+      "place": "jaffna",
       "timezone": "Asia/Colombo"
     },
     {
@@ -26,7 +26,7 @@
       "localDateTime": "2000-02-29T23:55",
       "latitude": 7.2906,
       "longitude": 80.6337,
-      "place": "Kandy",
+      "place": "kandy",
       "timezone": "Asia/Colombo"
     },
     {
@@ -34,7 +34,7 @@
       "localDateTime": "1997-08-12T12:00",
       "latitude": 6.0535,
       "longitude": 80.221,
-      "place": "Galle",
+      "place": "galle",
       "timezone": "Asia/Colombo"
     },
     {
@@ -42,7 +42,7 @@
       "localDateTime": "2006-04-14T23:50",
       "latitude": 6.0535,
       "longitude": 80.221,
-      "place": "Galle",
+      "place": "galle",
       "timezone": "Asia/Colombo"
     },
     {
@@ -50,7 +50,7 @@
       "localDateTime": "2006-04-15T01:10",
       "latitude": 6.0535,
       "longitude": 80.221,
-      "place": "Galle",
+      "place": "galle",
       "timezone": "Asia/Colombo"
     },
     {
@@ -58,7 +58,295 @@
       "localDateTime": "2025-01-01T00:05",
       "latitude": 7.731,
       "longitude": 81.6747,
-      "place": "Batticaloa",
+      "place": "batticaloa",
+      "timezone": "Asia/Colombo"
+    },
+    {
+      "id": "colombo-midnight",
+      "localDateTime": "2026-12-31T23:59",
+      "latitude": 6.9271,
+      "longitude": 79.8612,
+      "place": "colombo",
+      "timezone": "Asia/Colombo"
+    },
+    {
+      "id": "jaffna-dawn",
+      "localDateTime": "1985-01-01T05:30",
+      "latitude": 9.6615,
+      "longitude": 80.0255,
+      "place": "jaffna",
+      "timezone": "Asia/Colombo"
+    },
+    {
+      "id": "galle-century",
+      "localDateTime": "1900-01-01T12:00",
+      "latitude": 6.0535,
+      "longitude": 80.221,
+      "place": "galle",
+      "timezone": "Asia/Colombo"
+    },
+    {
+      "id": "kandy-century",
+      "localDateTime": "1925-07-15T06:00",
+      "latitude": 7.2906,
+      "longitude": 80.6337,
+      "place": "kandy",
+      "timezone": "Asia/Colombo"
+    },
+    {
+      "id": "historical-1900-nuwara-eliya",
+      "localDateTime": "1900-05-03T04:20",
+      "latitude": 6.9497,
+      "longitude": 80.7891,
+      "place": "nuwara-eliya",
+      "timezone": "Asia/Colombo"
+    },
+    {
+      "id": "historical-1905-kurunegala",
+      "localDateTime": "1905-04-04T21:45",
+      "latitude": 7.4863,
+      "longitude": 80.3623,
+      "place": "kurunegala",
+      "timezone": "Asia/Colombo"
+    },
+    {
+      "id": "historical-1910-ratnapura",
+      "localDateTime": "1910-03-05T14:10",
+      "latitude": 6.7056,
+      "longitude": 80.3847,
+      "place": "ratnapura",
+      "timezone": "Asia/Colombo"
+    },
+    {
+      "id": "historical-1915-badulla",
+      "localDateTime": "1915-02-06T07:35",
+      "latitude": 6.9934,
+      "longitude": 81.055,
+      "place": "badulla",
+      "timezone": "Asia/Colombo"
+    },
+    {
+      "id": "historical-1920-colombo",
+      "localDateTime": "1920-01-07T00:00",
+      "latitude": 6.9271,
+      "longitude": 79.8612,
+      "place": "colombo",
+      "timezone": "Asia/Colombo"
+    },
+    {
+      "id": "historical-1925-jaffna",
+      "localDateTime": "1925-12-08T17:25",
+      "latitude": 9.6615,
+      "longitude": 80.0255,
+      "place": "jaffna",
+      "timezone": "Asia/Colombo"
+    },
+    {
+      "id": "historical-1930-kandy",
+      "localDateTime": "1930-11-09T10:50",
+      "latitude": 7.2906,
+      "longitude": 80.6337,
+      "place": "kandy",
+      "timezone": "Asia/Colombo"
+    },
+    {
+      "id": "historical-1935-galle",
+      "localDateTime": "1935-10-10T03:15",
+      "latitude": 6.0535,
+      "longitude": 80.221,
+      "place": "galle",
+      "timezone": "Asia/Colombo"
+    },
+    {
+      "id": "historical-1940-batticaloa",
+      "localDateTime": "1940-09-11T20:40",
+      "latitude": 7.731,
+      "longitude": 81.6747,
+      "place": "batticaloa",
+      "timezone": "Asia/Colombo"
+    },
+    {
+      "id": "historical-1945-trincomalee",
+      "localDateTime": "1945-08-12T13:05",
+      "latitude": 8.5874,
+      "longitude": 81.2152,
+      "place": "trincomalee",
+      "timezone": "Asia/Colombo"
+    },
+    {
+      "id": "historical-1950-anuradhapura",
+      "localDateTime": "1950-07-13T06:30",
+      "latitude": 8.3114,
+      "longitude": 80.4037,
+      "place": "anuradhapura",
+      "timezone": "Asia/Colombo"
+    },
+    {
+      "id": "historical-1955-hambantota",
+      "localDateTime": "1955-06-14T23:55",
+      "latitude": 6.1429,
+      "longitude": 81.1212,
+      "place": "hambantota",
+      "timezone": "Asia/Colombo"
+    },
+    {
+      "id": "historical-1960-nuwara-eliya",
+      "localDateTime": "1960-05-15T16:20",
+      "latitude": 6.9497,
+      "longitude": 80.7891,
+      "place": "nuwara-eliya",
+      "timezone": "Asia/Colombo"
+    },
+    {
+      "id": "historical-1965-kurunegala",
+      "localDateTime": "1965-04-16T09:45",
+      "latitude": 7.4863,
+      "longitude": 80.3623,
+      "place": "kurunegala",
+      "timezone": "Asia/Colombo"
+    },
+    {
+      "id": "historical-1970-ratnapura",
+      "localDateTime": "1970-03-17T02:10",
+      "latitude": 6.7056,
+      "longitude": 80.3847,
+      "place": "ratnapura",
+      "timezone": "Asia/Colombo"
+    },
+    {
+      "id": "historical-1975-badulla",
+      "localDateTime": "1975-02-18T19:35",
+      "latitude": 6.9934,
+      "longitude": 81.055,
+      "place": "badulla",
+      "timezone": "Asia/Colombo"
+    },
+    {
+      "id": "historical-1980-colombo",
+      "localDateTime": "1980-01-19T12:00",
+      "latitude": 6.9271,
+      "longitude": 79.8612,
+      "place": "colombo",
+      "timezone": "Asia/Colombo"
+    },
+    {
+      "id": "historical-1985-jaffna",
+      "localDateTime": "1985-12-20T05:25",
+      "latitude": 9.6615,
+      "longitude": 80.0255,
+      "place": "jaffna",
+      "timezone": "Asia/Colombo"
+    },
+    {
+      "id": "historical-1990-kandy",
+      "localDateTime": "1990-11-21T22:50",
+      "latitude": 7.2906,
+      "longitude": 80.6337,
+      "place": "kandy",
+      "timezone": "Asia/Colombo"
+    },
+    {
+      "id": "historical-1995-galle",
+      "localDateTime": "1995-10-22T15:15",
+      "latitude": 6.0535,
+      "longitude": 80.221,
+      "place": "galle",
+      "timezone": "Asia/Colombo"
+    },
+    {
+      "id": "historical-2000-batticaloa",
+      "localDateTime": "2000-09-23T08:40",
+      "latitude": 7.731,
+      "longitude": 81.6747,
+      "place": "batticaloa",
+      "timezone": "Asia/Colombo"
+    },
+    {
+      "id": "historical-2005-trincomalee",
+      "localDateTime": "2005-08-24T01:05",
+      "latitude": 8.5874,
+      "longitude": 81.2152,
+      "place": "trincomalee",
+      "timezone": "Asia/Colombo"
+    },
+    {
+      "id": "historical-2010-anuradhapura",
+      "localDateTime": "2010-07-25T18:30",
+      "latitude": 8.3114,
+      "longitude": 80.4037,
+      "place": "anuradhapura",
+      "timezone": "Asia/Colombo"
+    },
+    {
+      "id": "historical-2015-hambantota",
+      "localDateTime": "2015-06-26T11:55",
+      "latitude": 6.1429,
+      "longitude": 81.1212,
+      "place": "hambantota",
+      "timezone": "Asia/Colombo"
+    },
+    {
+      "id": "historical-2020-nuwara-eliya",
+      "localDateTime": "2020-05-27T04:20",
+      "latitude": 6.9497,
+      "longitude": 80.7891,
+      "place": "nuwara-eliya",
+      "timezone": "Asia/Colombo"
+    },
+    {
+      "id": "historical-2025-kurunegala",
+      "localDateTime": "2025-04-01T21:45",
+      "latitude": 7.4863,
+      "longitude": 80.3623,
+      "place": "kurunegala",
+      "timezone": "Asia/Colombo"
+    },
+    {
+      "id": "aries-ingress-window",
+      "localDateTime": "2025-04-14T08:00",
+      "latitude": 6.9271,
+      "longitude": 79.8612,
+      "place": "colombo",
+      "timezone": "Asia/Colombo"
+    },
+    {
+      "id": "nakshatra-boundary-window",
+      "localDateTime": "2025-08-15T12:00",
+      "latitude": 9.6615,
+      "longitude": 80.0255,
+      "place": "jaffna",
+      "timezone": "Asia/Colombo"
+    },
+    {
+      "id": "solstice-window",
+      "localDateTime": "2025-06-21T00:00",
+      "latitude": 7.2906,
+      "longitude": 80.6337,
+      "place": "kandy",
+      "timezone": "Asia/Colombo"
+    },
+    {
+      "id": "equinox-window",
+      "localDateTime": "2025-09-22T18:00",
+      "latitude": 6.0535,
+      "longitude": 80.221,
+      "place": "galle",
+      "timezone": "Asia/Colombo"
+    },
+    {
+      "id": "leap-century-2000",
+      "localDateTime": "2000-02-29T00:01",
+      "latitude": 7.731,
+      "longitude": 81.6747,
+      "place": "batticaloa",
+      "timezone": "Asia/Colombo"
+    },
+    {
+      "id": "leap-century-2024",
+      "localDateTime": "2024-02-29T23:59",
+      "latitude": 8.5874,
+      "longitude": 81.2152,
+      "place": "trincomalee",
       "timezone": "Asia/Colombo"
     }
   ],
