@@ -8,6 +8,6 @@
   },
   "dependencies": {
     "@prisri/jyotish": "1.1.15",
-    "vedic-ephemeris": "1.0.0"
+    "vedic-ephemeris": "github:heirmez/vedic-ephemeris#e7db9a8f4954975843a08f4572a94dd40e4998ec"
   }
 }
