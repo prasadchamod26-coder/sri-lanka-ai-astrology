@@ -93,6 +93,14 @@ def main() -> None:
         candidate_ayanamsa = candidate_ayanamsa_degrees(published_ms)
         swiss_ayanamsa = float(swe.get_ayanamsa_ut(jd_published))
         ayanamsa_delta_arcseconds = (candidate_ayanamsa - swiss_ayanamsa) * 3600.0
+        candidate_tropical = float(item["candidateTropicalLongitudeAtPublished"])
+        candidate_sidereal = float(item["candidateSiderealLongitudeAtPublished"])
+        swiss_tropical_values, _ = swe.calc_ut(jd_published, BODY_IDS[item["body"]], swe.SEFLG_SWIEPH | swe.SEFLG_SPEED)
+        swiss_sidereal_values, _ = swe.calc_ut(jd_published, BODY_IDS[item["body"]], FLAGS)
+        swiss_tropical = float(swiss_tropical_values[0] % 360.0)
+        swiss_sidereal = float(swiss_sidereal_values[0] % 360.0)
+        tropical_delta_arcseconds = ((candidate_tropical - swiss_tropical + 180.0) % 360.0 - 180.0) * 3600.0
+        sidereal_delta_arcseconds = ((candidate_sidereal - swiss_sidereal + 180.0) % 360.0 - 180.0) * 3600.0
         results.append({
             "id": item["id"],
             "body": item["body"],
@@ -106,6 +114,12 @@ def main() -> None:
             "candidateAyanamsaDegrees": candidate_ayanamsa,
             "swissAyanamsaDegrees": swiss_ayanamsa,
             "candidateMinusSwissAyanamsaArcseconds": ayanamsa_delta_arcseconds,
+            "candidateTropicalLongitudeAtPublished": candidate_tropical,
+            "swissTropicalLongitudeAtPublished": swiss_tropical,
+            "candidateMinusSwissTropicalArcseconds": tropical_delta_arcseconds,
+            "candidateSiderealLongitudeAtPublished": candidate_sidereal,
+            "swissSiderealLongitudeAtPublished": swiss_sidereal,
+            "candidateMinusSwissSiderealArcseconds": sidereal_delta_arcseconds,
             "interpretation": (
                 "candidate differs from Swiss; investigate candidate implementation"
                 if abs(candidate_ms - swiss_ms) > 60_000
@@ -134,7 +148,9 @@ def main() -> None:
     for item in results:
         print(item["id"], "candidate-Swiss(s)=", item["candidateMinusSwissSeconds"],
               "Swiss-official(s)=", item["swissMinusOfficialSeconds"],
-              "ayanamsa-delta(arcsec)=", item["candidateMinusSwissAyanamsaArcseconds"])
+              "ayanamsa-delta(arcsec)=", item["candidateMinusSwissAyanamsaArcseconds"],
+              "tropical-delta(arcsec)=", item["candidateMinusSwissTropicalArcseconds"],
+              "sidereal-delta(arcsec)=", item["candidateMinusSwissSiderealArcseconds"])
 
 
 if __name__ == "__main__":
