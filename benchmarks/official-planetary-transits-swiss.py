@@ -48,14 +48,6 @@ def nakshatra_index(timestamp_ms: int, body: str) -> int:
 
 
 def candidate_ayanamsa_degrees(timestamp_ms: int) -> float:
-    # Mirrors @prisri/jyotish 1.1.15 src/core/ayanamsa.ts exactly.
-    jd = timestamp_ms / DAY_MS + JD_UNIX_EPOCH
-    t = (jd - 2451545.0) / 36525.0
-    offset_seconds = 5029.0966 * t + 1.11161 * t * t
-    initial_seconds = (23 * 3600) + (51 * 60) + 41.643
-    return (initial_seconds + offset_seconds) / 3600.0
-
-
 def crossing_ms(published_ms: int, body: str, before_index: int, after_index: int) -> int:
     lo, hi = published_ms - 3 * 60 * 60 * 1000, published_ms + 3 * 60 * 60 * 1000
     actual_before = nakshatra_index(lo, body)
@@ -90,7 +82,7 @@ def main() -> None:
         )
         candidate_ms = unix_ms(item["candidateUtc"])
         jd_published = julian_day_ut(published_ms)
-        candidate_ayanamsa = candidate_ayanamsa_degrees(published_ms)
+        candidate_ayanamsa = float(item["candidateAyanamsaDegreesAtPublished"])
         swiss_ayanamsa = float(swe.get_ayanamsa_ut(jd_published))
         ayanamsa_delta_arcseconds = (candidate_ayanamsa - swiss_ayanamsa) * 3600.0
         candidate_tropical = float(item["candidateTropicalLongitudeAtPublished"])
