@@ -10,6 +10,7 @@ npm test
 npm run benchmark
 node boundary-events.mjs
 node --test boundary-events.test.mjs
+node official-panchang-reference.mjs
 python -m pip install -r requirements-reference.txt
 python swiss_reference.py
 python -m unittest test_swiss_reference.py
@@ -22,12 +23,14 @@ There are 43 synthetic Sri Lankan inputs spanning 1900–2026 and 12 city coordi
 - Swiss Ephemeris 3, Lahiri sidereal, geocentric ecliptic longitude.
 - Mean and true lunar nodes are distinct; mean Ketu = mean Rahu + 180°.
 - Swiss Ephemeris is CI-only and dual-licensed AGPL-3.0-or-later or Professional License; commercial use requires legal review.
-- NASA/JPL Horizons is being evaluated as an independent calculation-service cross-check, **not as an independent underlying ephemeris dataset**. Swiss Ephemeris 3's default compressed ephemeris is based on JPL DE441, and Horizons currently uses DE440/441. This can test coordinate transformations, time handling and independent software paths, but does not independently validate the underlying planetary observations or dynamical solution. See `docs/independent-reference-jpl-horizons.md`.
+- The official India Meteorological Department Rashtriya Panchang is used for a first published cross-check of the Moon's nakshatra boundary on 1 January 2027. It publishes Chitra ending at 17:30 IST and the Moon in Tula at sunrise. The source says these nakshatra times are geocentric and apply to all locations. This is one reference date, not a full certification. See `results/official-panchang-reference.json` and `docs/independent-reference-jpl-horizons.md`.
+- NASA/JPL Horizons is an independent calculation-service cross-check, not an independent underlying ephemeris dataset: Swiss Ephemeris uses compressed JPL DE441 and Horizons uses DE440/441.
 
 ## Limitations
 
 - Synthetic inputs are not authoritative expected charts.
 - Candidate-driven boundary events are diagnostics, not independent certification.
+- The official Panchang check currently covers one published Moon nakshatra boundary only; it does not validate all planets, ascendant, houses or divisional charts.
 - No user birth details are sent to a server.
 - No production code or public website uses the Swiss reference.
 - This work does not validate astrology as a scientific predictive method.
@@ -36,8 +39,8 @@ There are 43 synthetic Sri Lankan inputs spanning 1900–2026 and 12 city coordi
 
 1. Stable CI and reproducible reference outputs.
 2. Independent planetary and ascendant comparisons within documented tolerances.
-3. Independently verified rashi/nakshatra/pada transition times.
+3. Multiple independently verified rashi/nakshatra/pada transition times.
 4. Historical timezone, leap-day and ambiguous/nonexistent local-time coverage.
 5. Package and transitive dependency licence audit.
-6. A genuinely independent published ephemeris/reference dataset or qualified software review.
+6. Broader official IAE/Rashtriya Panchang benchmark set with exact ayanamsa, time-scale and coordinate conventions documented.
 7. Only then select a replaceable production calculation adapter.
