@@ -8,11 +8,11 @@ import {getKundli,Observer} from "@prisri/jyotish";
 const source="https://packolkata.imd.gov.in/panchang/en/transist_nakshatra";
 const observer=new Observer(23.1833,82.5,0);
 const events=[
-  {id:"sun-revati-ashwini-2026",body:"Sun",date:"2026-03-31",time:"20:10",from:27,to:1},
-  {id:"jupiter-08-09-2026",body:"Jupiter",date:"2026-06-18",time:"21:02",from:8,to:9},
-  {id:"jupiter-09-10-2026",body:"Jupiter",date:"2026-08-18",time:"27:12",from:9,to:10},
+  {id:"sun-uttara-bhadrapada-revati-2026",body:"Sun",date:"2026-03-31",time:"20:10",from:26,to:27},\n  {id:"sun-revati-ashwini-2026",body:"Sun",date:"2026-04-14",time:"09:33",from:27,to:1},
+  {id:"jupiter-07-08-2026",body:"Jupiter",date:"2026-06-18",time:"21:02",from:7,to:8},
+  {id:"jupiter-08-09-2026",body:"Jupiter",date:"2026-08-18",time:"27:12",from:8,to:9},\n  {id:"jupiter-09-10-2026",body:"Jupiter",date:"2026-10-31",time:"12:02",from:9,to:10},
   {id:"jupiter-10-09-retro-2027",body:"Jupiter",date:"2027-01-24",time:"25:32",from:10,to:9},
-  {id:"saturn-27-26-retro-2026",body:"Saturn",date:"2026-10-09",time:"20:53",from:27,to:26},
+  {id:"saturn-26-27-2026",body:"Saturn",date:"2026-05-17",time:"14:37",from:26,to:27},\n  {id:"saturn-27-26-retro-2026",body:"Saturn",date:"2026-10-09",time:"20:53",from:27,to:26},
   {id:"saturn-26-27-direct-2027",body:"Saturn",date:"2027-02-08",time:"07:51",from:26,to:27}
 ];
 const norm=x=>((x%360)+360)%360;
