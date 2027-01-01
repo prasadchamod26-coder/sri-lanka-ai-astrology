@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""Cross-check the nine IMD planetary nakshatra transitions with Swiss Ephemeris.
+
+This is a diagnostic only: it separates candidate-engine error from differences
+between the published IMD convention and the Lahiri mode in Swiss Ephemeris.
+It does not silently alter tolerances or certify a production engine.
+"""
+from __future__ import annotations
+
+import json
+import math
+from datetime import datetime, timezone
+from pathlib import Path
+
+import swisseph3 as swe
+
+ROOT = Path(__file__).resolve().parent
+INPUT = ROOT / "results" / "official-planetary-transits.json"
+OUTPUT = ROOT / "results" / "official-planetary-transits-swiss.json"
+BODY_IDS = {"Sun": swe.SE_SUN, "Jupiter": swe.SE_JUPITER, "Saturn": swe.SE_SATURN}
+FLAGS = swe.SEFLG_SWIEPH | swe.SEFLG_SIDEREAL | swe.SEFLG_SPEED
+NAKSHATRA_WIDTH = 360.0 / 27.0
+DAY_MS = 86_400_000
+JD_UNIX_EPOCH = 2440587.5
+
+
+def parse_utc(value: str) -> datetime:
+    return datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(timezone.utc)
+
+
+def unix_ms(value: str) -> int:
+    return round(parse_utc(value).timestamp() * 1000)
+
+
+def julian_day_ut(timestamp_ms: int) -> float:
+    return timestamp_ms / DAY_MS + JD_UNIX_EPOCH
+
+
+def normalize(value: float) -> float:
+    return value % 360.0
+
+
+def nakshatra_index(timestamp_ms: int, body: str) -> int:
+    values, returned_flags = swe.calc_ut(julian_day_ut(timestamp_ms), BODY_IDS[body], FLAGS)
+    if not (returned_flags & swe.SEFLG_SIDEREAL):
+        raise RuntimeError(f"Swiss Ephemeris did not return sidereal longitude for {body}")
+    return math.floor(normalize(float(values[0])) / NAKSHATRA_WIDTH) + 1
+
+
+def crossing_ms(published_ms: int, body: str, before_index: int, after_index: int) -> int:
+    lo, hi = published_ms - 3 * 60 * 60 * 1000, published_ms + 3 * 60 * 60 * 1000
+    actual_before = nakshatra_index(lo, body)
+    actual_after = nakshatra_index(hi, body)
+    if actual_before != before_index or actual_after != after_index:
+        raise AssertionError(
+            f"{body} expected {before_index}->{after_index}, Swiss gives "
+            f"{actual_before}->{actual_after} around {datetime.fromtimestamp(published_ms/1000, timezone.utc).isoformat()}"
+        )
+    while hi - lo > 1000:
+        mid = (lo + hi) // 2
+        if nakshatra_index(mid, body) == before_index:
+            lo = mid
+        else:
+            hi = mid
+    return (lo + hi) // 2
+
+
+def iso_utc(timestamp_ms: int) -> str:
+    return datetime.fromtimestamp(timestamp_ms / 1000, timezone.utc).isoformat().replace("+00:00", "Z")
+
+
+def main() -> None:
+    report = json.loads(INPUT.read_text(encoding="utf-8"))
+    swe.set_sid_mode(swe.SE_SIDM_LAHIRI, 0, 0)
+    results = []
+    for item in report["results"]:
+        published_ms = unix_ms(item["publishedIst"])
+        swiss_ms = crossing_ms(
+            published_ms, item["body"],
+            item["fromNakshatraIndex"], item["toNakshatraIndex"]
+        )
+        candidate_ms = unix_ms(item["candidateUtc"])
+        results.append({
+            "id": item["id"],
+            "body": item["body"],
+            "publishedIst": item["publishedIst"],
+            "publishedUtc": iso_utc(published_ms),
+            "candidateUtc": item["candidateUtc"],
+            "swissEphemerisUtc": iso_utc(swiss_ms),
+            "candidateMinusSwissSeconds": (candidate_ms - swiss_ms) / 1000,
+            "swissMinusOfficialSeconds": (swiss_ms - published_ms) / 1000,
+            "candidateMinusOfficialSeconds": (candidate_ms - published_ms) / 1000,
+            "interpretation": (
+                "candidate differs from Swiss; investigate candidate implementation"
+                if abs(candidate_ms - swiss_ms) > 60_000
+                else "candidate and Swiss agree within one minute; remaining offset is likely reference-convention related"
+                if abs(swiss_ms - published_ms) > 15 * 60_000
+                else "Swiss and candidate are both within 15 minutes of the published event"
+            ),
+        })
+    report_out = {
+        "schemaVersion": 1,
+        "source": report["source"],
+        "independentReference": "Swiss Ephemeris 3, SE_SIDM_LAHIRI, geocentric sidereal ecliptic longitude",
+        "pythonBinding": "pyswisseph3==3.2.1",
+        "purpose": "diagnose whether the two flagged Jupiter differences originate in the JS candidate or in the official-reference convention",
+        "notProductionCertification": True,
+        "results": results,
+        "summary": {
+            "tested": len(results),
+            "candidateSwissWithinOneMinute": sum(abs(x["candidateMinusSwissSeconds"]) <= 60 for x in results),
+            "swissOfficialWithinFifteenMinutes": sum(abs(x["swissMinusOfficialSeconds"]) <= 900 for x in results),
+            "review": [x["id"] for x in results if abs(x["swissMinusOfficialSeconds"]) > 900],
+        },
+    }
+    OUTPUT.write_text(json.dumps(report_out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print("Swiss Ephemeris official-transit diagnosis:", report_out["summary"])
+    for item in results:
+        print(item["id"], "candidate-Swiss(s)=", item["candidateMinusSwissSeconds"],
+              "Swiss-official(s)=", item["swissMinusOfficialSeconds"])
+
+
+if __name__ == "__main__":
+    main()

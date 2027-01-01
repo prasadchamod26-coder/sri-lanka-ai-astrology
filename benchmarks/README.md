@@ -16,6 +16,7 @@ node official-panchang-reference.mjs
 node official-planetary-transits.mjs
 python -m pip install -r requirements-reference.txt
 python swiss_reference.py
+python official-planetary-transits-swiss.py
 python -m unittest test_swiss_reference.py
 ```
 
@@ -28,6 +29,7 @@ There are 43 synthetic Sri Lankan inputs spanning 1900–2026 and 12 city coordi
 - Swiss Ephemeris is CI-only and dual-licensed AGPL-3.0-or-later or Professional License; commercial use requires legal review.
 - The official India Meteorological Department Rashtriya Panchang is used for a first published cross-check of the Moon's nakshatra boundary on 1 January 2027. It publishes Chitra ending at 17:30 IST and the Moon in Tula at sunrise. The source says these nakshatra times are geocentric and apply to all locations. This is one reference date, not a full certification. See `results/official-panchang-reference.json` and `docs/independent-reference-jpl-horizons.md`.
 - NASA/JPL Horizons is an independent calculation-service cross-check, not an independent underlying ephemeris dataset: Swiss Ephemeris uses compressed JPL DE441 and Horizons uses DE440/441.
+- The nine IMD planetary nakshatra transit events are now independently re-timed with Swiss Ephemeris in `official-planetary-transits-swiss.py`. This diagnostic compares the JS candidate, Swiss Ephemeris and published IMD event separately. It is intentionally diagnostic: it does not change acceptance thresholds or assume that Swiss and IMD use identical numerical conventions.
 
 ## Limitations
 
@@ -47,4 +49,7 @@ There are 43 synthetic Sri Lankan inputs spanning 1900–2026 and 12 city coordi
 5. Package and transitive dependency licence audit.
 6. Broader official IAE/Rashtriya Panchang benchmark set with exact ayanamsa, time-scale and coordinate conventions documented.
 7. Only then select a replaceable production calculation adapter.
-\n## Licence decisions\n\nThe calculation candidates currently have permissive ISC/MIT licences suitable for commercial use when notices are preserved. Swiss Ephemeris remains a CI-only reference under its AGPL/commercial dual licence. The official Panchang is a government publication; only small factual event values are retained in tests, not copied tables. Full inventory: `docs/third-party-licenses.md`.\n
+
+## Licence decisions
+
+The calculation candidates currently have permissive ISC/MIT licences suitable for commercial use when notices are preserved. Swiss Ephemeris remains a CI-only reference under its AGPL/commercial dual licence. The official Panchang is a government publication; only small factual event values are retained in tests, not copied tables. Full inventory: `docs/third-party-licenses.md`.
