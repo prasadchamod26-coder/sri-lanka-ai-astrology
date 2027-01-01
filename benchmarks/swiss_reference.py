@@ -40,10 +40,10 @@ def main():
         for name, body in BODIES.items():
             longitude, speed = longitude_for(jd_ut, body)
             planets[name] = {"longitude": longitude, "dailyMotionDegrees": speed}
-        # Placidus is a documented Swiss house code; only Ascendant is consumed.
+        # Whole-sign is the target convention; only the ascendant is compared.
         _cusps, ascmc = swe.houses_ex(
-            jd_ut, swe.SEFLG_SIDEREAL, float(vector["coordinates"][0]),
-            float(vector["coordinates"][1]), b"P"
+            jd_ut, float(vector["coordinates"][0]), float(vector["coordinates"][1]),
+            b"W", swe.SEFLG_SIDEREAL
         )
         ascendant = float(ascmc[0] % 360.0)
         reference = {
