@@ -1,9 +1,54 @@
-# Calculation engine research — pending
+# Calculation engine research — Phase 2 evaluation
 
-Compare at least three options before adoption; this shortlist is not an endorsement.
+**Status: evaluation only. No engine has been selected or integrated.**  
+The production choice must follow reference-vector tests, review of the exact dependency tree, and a licensing decision.
 
-- Swiss Ephemeris: mature astrology ephemeris; verify AGPL vs professional licensing and redistribution constraints. https://github.com/aloistr/swisseph
-- Astronomy Engine: open astronomy calculations; verify precision and required planetary/house calculation coverage. https://github.com/cosinekitty/astronomy
-- Independent Meeus-based implementation: potentially lightweight; verify accuracy, test vectors and maintenance.
+## Requirements for Lanka Astrology
 
-Evaluate timezone handling, ayanamsa, house systems, precision, test vectors, current versions and licenses. Keep the engine replaceable.
+- Sri Lankan users and birth locations first; accept latitude, longitude, local civil date/time, and an IANA time-zone identifier.
+- Sidereal zodiac with an explicitly selected ayanamsa (initial candidate: Lahiri); do not silently mix tropical and sidereal positions.
+- Document the chosen node convention (mean or true Rahu/Ketu), house system, sunrise/refraction convention, and calendar rules.
+- Provide planetary longitudes, ascendant, houses, nakshatra/pada and the inputs/settings used to derive them.
+- Keep the calculation engine behind a replaceable adapter. UI, language strings and interpretation text must not depend on a specific engine.
+- Store no birth details in the Phase 1 prototype. Any future server calculation requires an explicit privacy/security design and consent.
+
+## Candidate comparison
+
+| Candidate | Stack / scope | Licence signal | Fit and risks |
+|---|---|---|---|
+| [@prisri/jyotish](https://github.com/prisriorg/jyotish) | TypeScript/JavaScript; Vedic charts, multiple ayanamsas, divisional charts, dasha and panchanga; depends on astronomy-engine | ISC in repository package metadata | Strongest first JS candidate to test for feature coverage and permissive licensing. Its extensive feature claims are not proof of correctness; audit source, test coverage, date/time handling and reference outputs. |
+| [vedic-ephemeris](https://github.com/heirmez/vedic-ephemeris) | Small JavaScript library; Lahiri sidereal positions, ascendant and nakshatra | MIT | Useful lightweight comparison/baseline. Its README states lower precision for outer planets and nodes than Swiss Ephemeris; likely insufficient as the sole full birth-chart engine without additional work. |
+| [Swiss Ephemeris](https://github.com/aloistr/swisseph) / [swisseph-js](https://github.com/swisseph-js/swisseph) | Mature ephemeris; JS wrapper offers browser and Node packages | AGPL-3.0 or separate professional licence | Precision/reference candidate. AGPL obligations may be incompatible with a closed-source commercial service. Obtain and review the professional licence before any proprietary deployment; do not bundle yet. |
+| [vedic-calc](https://github.com/atolat/vedic-calc) | Python Vedic calculation package built on pyswisseph; charts, vargas, dashas and panchanga | AGPL-3.0-or-later | Useful feature/reference implementation, but Python service and AGPL obligations need architectural and legal review. |
+| [Astronomy Engine](https://github.com/cosinekitty/astronomy) | General astronomy calculations, not a complete Jyotish rules engine | MIT | Good low-level astronomy/reference option. Sidereal conversion, ayanamsa, nakshatra, houses and Jyotish rules would need a separately tested layer. |
+| [Alfonsina](https://github.com/marcmarine/alfonsina) | TypeScript chart library with swappable ephemeris engines | MIT | Not selected for Vedic charts: its documented conventions specify the tropical zodiac. Could be reconsidered only if it adds and verifies the required sidereal conventions. |
+
+### Preliminary direction
+
+Run a controlled comparison of **@prisri/jyotish**, **vedic-ephemeris**, and **Swiss Ephemeris** (or a legally compatible wrapper) against independent reference data. Astronomy Engine can serve as a lower-level cross-check, not as a ready-made Vedic engine.
+
+Do not select a library based on stars, marketing claims, or a single example output. Record exact package versions, source commit, licence files and transitive dependencies before adoption.
+
+## Sri Lanka time-zone requirement
+
+Use the IANA zone **Asia/Colombo**, not a hard-coded UTC+05:30 offset for every historical birth. Sri Lanka's civil-time history includes changes; for example, the IANA-derived transition record shows UTC+06:00 applying from 1996 until 15 April 2006. Therefore a 1997 birth must be interpreted using the historical +06:00 offset, not today's +05:30. Validate the full historical range with the IANA Time Zone Database.
+
+References:
+- [IANA time-zone database](https://www.iana.org/time-zones)
+- [Asia/Colombo transition history](https://timezones.calengoo.de/timezone/asia/colombo/)
+- [Swiss Ephemeris licensing information](https://www.astro.com/swisseph/swephinfo_g.htm)
+- [Swiss Ephemeris professional licence information](https://www.astro.com/swisseph/secont_e_2609.pdf)
+
+## Required validation before selection
+
+1. Create a documented test set covering Sri Lankan locations, equator/latitude boundaries, leap days, historical timezone transitions and dates near midnight.
+2. Compare Sun, Moon and planetary longitudes, ascendant, house cusps, ayanamsa, Rahu/Ketu, nakshatra and pada against trusted reference calculations.
+3. Test both exact birth times and deliberately uncertain/missing times; never invent a birth time.
+4. Verify timezone conversion with Asia/Colombo historical rules, including the 1996–2006 period.
+5. Record numerical tolerances and explain any disagreement between sources.
+6. Confirm licence compatibility for the intended commercial model and all transitive dependencies with qualified legal review.
+7. Only then select an engine and integrate it behind a versioned adapter.
+
+## Decision
+
+**No production engine approved yet.** The next engineering task is a reproducible benchmark/test-vector harness. Keep the current static Phase 1 site unchanged until that evidence and licence review are complete.
