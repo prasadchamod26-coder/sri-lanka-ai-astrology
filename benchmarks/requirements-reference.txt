@@ -1,0 +1,3 @@
+Independent benchmark reference only; never imported by the production website.
+Dual-licensed: AGPL-3.0-or-later or Swiss Ephemeris Professional License.
+pyswisseph3==3.2.1
