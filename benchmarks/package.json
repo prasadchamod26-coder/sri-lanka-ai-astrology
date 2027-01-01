@@ -5,7 +5,8 @@
   "scripts": {
     "test": "node --test timezone.test.mjs",
     "benchmark": "node run.mjs",
-    "test:boundaries": "node --test boundary-events.test.mjs"
+    "test:boundaries": "node --test boundary-events.test.mjs",
+    "license:audit": "node license-audit.mjs"
   },
   "dependencies": {
     "@prisri/jyotish": "1.1.15",
