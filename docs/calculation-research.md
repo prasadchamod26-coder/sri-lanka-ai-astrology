@@ -57,3 +57,26 @@ References:
 ### Phase 3 source verification update
 
 The `heirmez/vedic-ephemeris` repository's `package.json` declares version `1.0.0`, but that package is not published under that name on the npm registry. The benchmark pins the public GitHub source commit `e7db9a8f4954975843a08f4572a94dd40e4998ec` instead. Inspection of that exact `index.mjs` also found no exported `getAscendant`, despite the README example; the benchmark therefore compares its planetary longitudes only and marks its ascendant as unsupported. This source/documentation mismatch is a candidate risk, not an assumed capability.
+
+
+### Phase 3 benchmark observations (2027-01-01)
+
+The automated run completed successfully on Node 22 using seven synthetic Sri Lankan date/location vectors. Five timezone unit tests passed, including the 2006 repeated half-hour wall-clock interval; the runner also generated a JSON artifact.
+
+The two candidate implementations produced these maximum pairwise longitude differences across the seven vectors (degrees):
+
+| Body | Minimum difference | Maximum difference |
+|---|---:|---:|
+| Sun | 0.008 | 0.011 |
+| Moon | 0.004 | 0.080 |
+| Mercury | 12.482 | 49.078 |
+| Venus | 9.031 | 92.961 |
+| Mars | 1.852 | 21.766 |
+| Jupiter | 1.848 | 6.307 |
+| Saturn | 3.586 | 6.180 |
+| Rahu | 0.007 | 0.007 |
+| Ketu | 0.007 | 0.007 |
+
+These are **inter-implementation differences, not measured errors**. Agreement on Sun, Moon or nodes does not prove either engine is correct, and the large Mercury/Venus/Mars differences do not by themselves identify which candidate is wrong. Independent reference vectors are still required before an engine can be selected. The lightweight candidate currently provides no verified ascendant export, so ascendant comparison is unavailable.
+
+Benchmark workflow run: [Astrology calculation benchmark #15](https://github.com/prasadchamod26-coder/sri-lanka-ai-astrology/actions/runs/53180479435). Its generated report artifact is retained by GitHub Actions for 14 days.
