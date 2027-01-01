@@ -17,7 +17,7 @@ The production choice must follow reference-vector tests, review of the exact de
 | Candidate | Stack / scope | Licence signal | Fit and risks |
 |---|---|---|---|
 | [@prisri/jyotish](https://github.com/prisriorg/jyotish) | TypeScript/JavaScript; Vedic charts, multiple ayanamsas, divisional charts, dasha and panchanga; depends on astronomy-engine | ISC in repository package metadata | Strongest first JS candidate to test for feature coverage and permissive licensing. Its extensive feature claims are not proof of correctness; audit source, test coverage, date/time handling and reference outputs. |
-| [vedic-ephemeris](https://github.com/heirmez/vedic-ephemeris) | Small JavaScript library; Lahiri sidereal positions, ascendant and nakshatra | MIT | Useful lightweight comparison/baseline. Its README states lower precision for outer planets and nodes than Swiss Ephemeris; likely insufficient as the sole full birth-chart engine without additional work. |
+| [vedic-ephemeris](https://github.com/heirmez/vedic-ephemeris) | Small JavaScript library; Lahiri sidereal positions, ascendant and nakshatra | MIT | Useful lightweight planetary-position comparison/baseline. Source inspection at commit `e7db9a8` found that the README-documented `getAscendant` export is absent from `index.mjs`; do not rely on its ascendant feature until corrected upstream. Its README states lower precision for outer planets and nodes than Swiss Ephemeris; insufficient as the sole full birth-chart engine without additional work. |
 | [Swiss Ephemeris](https://github.com/aloistr/swisseph) / [swisseph-js](https://github.com/swisseph-js/swisseph) | Mature ephemeris; JS wrapper offers browser and Node packages | AGPL-3.0 or separate professional licence | Precision/reference candidate. AGPL obligations may be incompatible with a closed-source commercial service. Obtain and review the professional licence before any proprietary deployment; do not bundle yet. |
 | [vedic-calc](https://github.com/atolat/vedic-calc) | Python Vedic calculation package built on pyswisseph; charts, vargas, dashas and panchanga | AGPL-3.0-or-later | Useful feature/reference implementation, but Python service and AGPL obligations need architectural and legal review. |
 | [Astronomy Engine](https://github.com/cosinekitty/astronomy) | General astronomy calculations, not a complete Jyotish rules engine | MIT | Good low-level astronomy/reference option. Sidereal conversion, ayanamsa, nakshatra, houses and Jyotish rules would need a separately tested layer. |
@@ -52,3 +52,8 @@ References:
 ## Decision
 
 **No production engine approved yet.** The next engineering task is a reproducible benchmark/test-vector harness. Keep the current static Phase 1 site unchanged until that evidence and licence review are complete.
+
+
+### Phase 3 source verification update
+
+The `heirmez/vedic-ephemeris` repository's `package.json` declares version `1.0.0`, but that package is not published under that name on the npm registry. The benchmark pins the public GitHub source commit `e7db9a8f4954975843a08f4572a94dd40e4998ec` instead. Inspection of that exact `index.mjs` also found no exported `getAscendant`, despite the README example; the benchmark therefore compares its planetary longitudes only and marks its ascendant as unsupported. This source/documentation mismatch is a candidate risk, not an assumed capability.
