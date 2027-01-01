@@ -52,11 +52,13 @@ jobs:
       - name: Generate independent Swiss Ephemeris reference
         working-directory: benchmarks
         run: python swiss_reference.py
+      - name: Diagnose official planetary transits against Swiss Ephemeris
+        working-directory: benchmarks
+        run: python official-planetary-transits-swiss.py
       - name: Validate reference report
         working-directory: benchmarks
         run: python -m unittest test_swiss_reference.py
-      - name: Upload benchmark report
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
           name: astrology-engine-benchmark
           path: |
@@ -64,5 +66,6 @@ jobs:
             benchmarks/results/boundary-events.json
             benchmarks/results/official-panchang-reference.json
             benchmarks/results/official-planetary-transits.json
+            benchmarks/results/official-planetary-transits-swiss.json
           if-no-files-found: error
           retention-days: 14

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import {writeFile} from "node:fs/promises";
-import {getKundli,Observer} from "@prisri/jyotish";
+import {getKundli,Observer,getAyanamsa} from "@prisri/jyotish";
+import {Body,GeoVector,Ecliptic} from "astronomy-engine";
 
 // Published transit times from the IMD Rashtriya Panchang 2026–27,
 // "Transits of Sun and Planets into Nakshatras".
@@ -26,11 +27,16 @@ function parseIst(date,time){
   hour%=24;
   return Date.parse(date+"T"+String(hour).padStart(2,"0")+":"+String(minute).padStart(2,"0")+":00+05:30")+extraDays*86400000;
 }
-function indexAt(body,ms){
-  const chart=getKundli(new Date(ms),observer,{ayanamsa:"lahiri",houseSystem:"whole_sign"});
+function detailsAt(body,ms){
+  const date=new Date(ms);
+  const chart=getKundli(date,observer,{ayanamsa:"lahiri",houseSystem:"whole_sign"});
   const planet=chart.planets?.[body];
   if(!planet||!Number.isFinite(planet.longitude)) throw new Error("Missing longitude for "+body);
-  return nakIndex(planet.longitude);
+  const tropicalLongitude=Ecliptic(GeoVector(Body[body],date,true)).elon;
+  return {siderealLongitude:planet.longitude,tropicalLongitude,ayanamsaDegrees:getAyanamsa(date,"lahiri")};
+}
+function indexAt(body,ms){
+  return nakIndex(detailsAt(body,ms).siderealLongitude);
 }
 const results=[];
 for(const event of events){
@@ -48,9 +54,13 @@ for(const event of events){
   const crossingMs=Math.floor((lo+hi)/2);
   const deltaSeconds=(crossingMs-publishedMs)/1000;
   assert(Math.abs(deltaSeconds)<=3600,event.id+": candidate differs from official transition by more than one hour: "+deltaSeconds+" seconds");
+  const candidateAtPublished=detailsAt(event.body,publishedMs);
   results.push({
     id:event.id,body:event.body,fromNakshatraIndex:event.from,toNakshatraIndex:event.to,
     publishedIst:new Date(publishedMs).toISOString(),candidateUtc:new Date(crossingMs).toISOString(),
+    candidateTropicalLongitudeAtPublished:candidateAtPublished.tropicalLongitude,
+    candidateSiderealLongitudeAtPublished:candidateAtPublished.siderealLongitude,
+    candidateAyanamsaDegreesAtPublished:candidateAtPublished.ayanamsaDegrees,
     differenceSeconds:deltaSeconds,toleranceSeconds:3600,reviewThresholdSeconds:900,status:Math.abs(deltaSeconds)<=900?"pass":"review"
   });
 }
