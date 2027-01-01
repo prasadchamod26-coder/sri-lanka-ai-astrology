@@ -80,3 +80,14 @@ The two candidate implementations produced these maximum pairwise longitude diff
 These are **inter-implementation differences, not measured errors**. Agreement on Sun, Moon or nodes does not prove either engine is correct, and the large Mercury/Venus/Mars differences do not by themselves identify which candidate is wrong. Independent reference vectors are still required before an engine can be selected. The lightweight candidate currently provides no verified ascendant export, so ascendant comparison is unavailable.
 
 Benchmark workflow run: [Astrology calculation benchmark #15](https://github.com/prasadchamod26-coder/sri-lanka-ai-astrology/actions/runs/53180479435). Its generated report artifact is retained by GitHub Actions for 14 days.
+
+
+### Phase 3 independent reference comparison implementation (2027-01-02)
+
+The benchmark workflow adds a separate Python reference step using the official Astrodienst-maintained `pyswisseph3==3.2.1` binding to Swiss Ephemeris 3. It records Lahiri sidereal geocentric longitudes for Sun, Moon, Mercury, Venus, Mars, Jupiter, Saturn, mean node and true node, plus the sidereal ascendant, for each of the seven synthetic vectors. The report records the library version, settings and angular differences against the Prisri candidate.
+
+The reference dependency is confined to CI benchmark tooling. It is dual-licensed under AGPL-3.0-or-later or the Swiss Ephemeris Professional License; it is not bundled into the public website and is not approved for commercial production use. A licensing decision remains mandatory before any production adoption.
+
+The Swiss reference is an independent comparison baseline, not an infallible oracle. Differences must be interpreted only after confirming UTC instant, coordinates, coordinate frame, Lahiri mode, node convention and calculation flags. A second independently prepared reference set or qualified software review is still required. No production engine is selected by this change.
+
+Official references: [pyswisseph3 documentation](https://www.astro.com/swisseph/doc/pyswisseph3.htm), [Swiss Ephemeris 3 licensing](https://www.astro.com/swisseph/sweph_e.htm), [Swiss Ephemeris 3 programmer interface](https://www.astro.com/swisseph/swephprg3.htm).

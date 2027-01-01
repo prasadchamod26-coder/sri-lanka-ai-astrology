@@ -25,9 +25,21 @@ jobs:
       - name: Test timezone handling
         working-directory: benchmarks
         run: npm test
-      - name: Capture candidate outputs
+      - name: Capture JavaScript candidate outputs
         working-directory: benchmarks
         run: npm run benchmark
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install isolated Swiss Ephemeris reference dependency
+        working-directory: benchmarks
+        run: python -m pip install --disable-pip-version-check -r requirements-reference.txt
+      - name: Generate independent Swiss Ephemeris reference
+        working-directory: benchmarks
+        run: python swiss_reference.py
+      - name: Validate reference report
+        working-directory: benchmarks
+        run: python -m unittest test_swiss_reference.py
       - name: Upload benchmark report
         uses: actions/upload-artifact@v4
         with:
