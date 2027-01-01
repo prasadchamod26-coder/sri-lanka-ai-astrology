@@ -5,7 +5,7 @@ on:
       - "benchmarks/**"
       - ".github/workflows/benchmark.yml"
   push:
-    branches: [main, 'phase-3/**']
+    branches: [main]
     paths:
       - "benchmarks/**"
       - ".github/workflows/benchmark.yml"
@@ -25,6 +25,9 @@ jobs:
       - name: Test timezone handling
         working-directory: benchmarks
         run: npm test
+      - name: Audit installed JavaScript dependency licences
+        working-directory: benchmarks
+        run: npm run license:audit
       - name: Capture JavaScript candidate outputs
         working-directory: benchmarks
         run: npm run benchmark
@@ -37,6 +40,9 @@ jobs:
       - name: Check official Rashtriya Panchang reference date
         working-directory: benchmarks
         run: node official-panchang-reference.mjs
+      - name: Check official planetary nakshatra transits
+        working-directory: benchmarks
+        run: node official-planetary-transits.mjs
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -57,5 +63,6 @@ jobs:
             benchmarks/results/latest.json
             benchmarks/results/boundary-events.json
             benchmarks/results/official-panchang-reference.json
+            benchmarks/results/official-planetary-transits.json
           if-no-files-found: error
           retention-days: 14
