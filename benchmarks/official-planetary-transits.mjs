@@ -8,11 +8,14 @@ import {getKundli,Observer} from "@prisri/jyotish";
 const source="https://packolkata.imd.gov.in/panchang/en/transist_nakshatra";
 const observer=new Observer(23.1833,82.5,0);
 const events=[
-  {id:"sun-uttara-bhadrapada-revati-2026",body:"Sun",date:"2026-03-31",time:"20:10",from:26,to:27},\n  {id:"sun-revati-ashwini-2026",body:"Sun",date:"2026-04-14",time:"09:33",from:27,to:1},
+  {id:"sun-uttara-bhadrapada-revati-2026",body:"Sun",date:"2026-03-31",time:"20:10",from:26,to:27},
+  {id:"sun-revati-ashwini-2026",body:"Sun",date:"2026-04-14",time:"09:33",from:27,to:1},
   {id:"jupiter-07-08-2026",body:"Jupiter",date:"2026-06-18",time:"21:02",from:7,to:8},
-  {id:"jupiter-08-09-2026",body:"Jupiter",date:"2026-08-18",time:"27:12",from:8,to:9},\n  {id:"jupiter-09-10-2026",body:"Jupiter",date:"2026-10-31",time:"12:02",from:9,to:10},
+  {id:"jupiter-08-09-2026",body:"Jupiter",date:"2026-08-18",time:"27:12",from:8,to:9},
+  {id:"jupiter-09-10-2026",body:"Jupiter",date:"2026-10-31",time:"12:02",from:9,to:10},
   {id:"jupiter-10-09-retro-2027",body:"Jupiter",date:"2027-01-24",time:"25:32",from:10,to:9},
-  {id:"saturn-26-27-2026",body:"Saturn",date:"2026-05-17",time:"14:37",from:26,to:27},\n  {id:"saturn-27-26-retro-2026",body:"Saturn",date:"2026-10-09",time:"20:53",from:27,to:26},
+  {id:"saturn-26-27-2026",body:"Saturn",date:"2026-05-17",time:"14:37",from:26,to:27},
+  {id:"saturn-27-26-retro-2026",body:"Saturn",date:"2026-10-09",time:"20:53",from:27,to:26},
   {id:"saturn-26-27-direct-2027",body:"Saturn",date:"2027-02-08",time:"07:51",from:26,to:27}
 ];
 const norm=x=>((x%360)+360)%360;
@@ -33,7 +36,10 @@ const results=[];
 for(const event of events){
   const publishedMs=parseIst(event.date,event.time);
   let lo=publishedMs-3*3600000,hi=publishedMs+3*3600000;
-  const beforeIndex=indexAt(event.body,lo),afterIndex=indexAt(event.body,hi);\n  console.log(event.id,{expectedBefore:event.from,actualBefore:beforeIndex,expectedAfter:event.to,actualAfter:afterIndex});\n  assert.equal(beforeIndex,event.from,event.id+": wrong nakshatra before published transition");\n  assert.equal(afterIndex,event.to,event.id+": wrong nakshatra after published transition");
+  const beforeIndex=indexAt(event.body,lo),afterIndex=indexAt(event.body,hi);
+  console.log(event.id,{expectedBefore:event.from,actualBefore:beforeIndex,expectedAfter:event.to,actualAfter:afterIndex});
+  assert.equal(beforeIndex,event.from,event.id+": wrong nakshatra before published transition");
+  assert.equal(afterIndex,event.to,event.id+": wrong nakshatra after published transition");
   while(hi-lo>1000){
     const mid=Math.floor((lo+hi)/2);
     if(indexAt(event.body,mid)===event.from) lo=mid;
@@ -56,5 +62,6 @@ const report={
   summary:{tested:results.length,passed:results.filter(x=>x.status==="pass").length,failed:0},
   limitation:"This validates six published planetary nakshatra transitions only. It does not certify all longitudes, ascendant, houses, divisional charts or predictive interpretations."
 };
-await writeFile(new URL("./results/official-planetary-transits.json",import.meta.url),JSON.stringify(report,null,2)+"\n");
+await writeFile(new URL("./results/official-planetary-transits.json",import.meta.url),JSON.stringify(report,null,2)+"
+");
 console.log("Official IMD planetary transit checks:",report.summary);
