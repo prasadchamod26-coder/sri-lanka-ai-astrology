@@ -16,7 +16,7 @@ The runner writes `results/latest.json` (ignored local output). It records UTC i
 ## Candidate scope
 
 - `@prisri/jyotish@1.1.15`: full Vedic chart API; ISC package metadata; depends on Astronomy Engine.
-- `vedic-ephemeris@1.0.0`: lightweight Meeus/Lahiri implementation; MIT; README itself reports materially lower precision for outer planets and nodes than high-precision ephemerides.
+- `vedic-ephemeris` (MIT; pinned to source commit `e7db9a8`): lightweight Meeus/Lahiri planetary-position implementation. The pinned `index.mjs` exports `getSkySnapshot`, but does **not** export the README-documented `getAscendant`; ascendant comparison is therefore deliberately disabled. The upstream README also reports materially lower precision for outer planets and nodes than high-precision ephemerides.
 - Swiss Ephemeris: **not installed or bundled**. It remains a reference candidate pending AGPL/professional-licence review. Add only independently verified reference outputs after permission and reproducibility checks.
 
 ## Important limits
