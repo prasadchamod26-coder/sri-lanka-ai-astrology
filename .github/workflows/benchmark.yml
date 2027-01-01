@@ -5,7 +5,7 @@ on:
       - "benchmarks/**"
       - ".github/workflows/benchmark.yml"
   push:
-    branches: [main, 'phase-3/**']
+    branches: [main]
     paths:
       - "benchmarks/**"
       - ".github/workflows/benchmark.yml"
