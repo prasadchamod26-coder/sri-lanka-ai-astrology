@@ -1,6 +1,6 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { getKundli, Observer } from "@prisri/jyotish";
-import { getSkySnapshot, getAscendant } from "vedic-ephemeris";
+import { getSkySnapshot } from "vedic-ephemeris";
 import { requireUnambiguousUtc, runTimezoneSelfTests } from "./timezone.mjs";
 
 const vectors = JSON.parse(await readFile(new URL("./vectors.json", import.meta.url), "utf8"));
@@ -53,10 +53,10 @@ for (const input of vectors.cases) {
   let lightweight;
   try {
     const sky = getSkySnapshot(date);
-    const asc = getAscendant({ date, lat: input.latitude, lon: input.longitude });
     lightweight = {
       ayanamsa: sky.ayanamsa,
-      ascendant: { longitude: asc.siderealLon, rashi: asc.rashi?.name, degree: asc.rashiDeg, nakshatra: asc.nakshatra?.name, pada: asc.nakshatraPada },
+      ascendant: null,
+      ascendantSupport: false,
       planets: Object.fromEntries(Object.entries(sky.planets ?? {}).map(([name,p]) => [name, {
         longitude: p.siderealLon, rashi: p.rashi?.name, degree: p.rashiDeg,
         nakshatra: p.nakshatra?.name, pada: p.nakshatraPada, retrograde: p.retrograde
@@ -67,7 +67,7 @@ for (const input of vectors.cases) {
   }
   const comparisons = {};
   if (!prisri.error && !lightweight.error) {
-    comparisons.ascendantDeltaDegrees = angularDifference(prisri.ascendant?.longitude, lightweight.ascendant?.longitude);
+    comparisons.ascendantDeltaDegrees = null;
     comparisons.planets = {};
     for (const name of Object.keys(lightweight.planets ?? {})) {
       comparisons.planets[name] = angularDifference(prisri.planets?.[name]?.longitude, lightweight.planets[name]?.longitude);
