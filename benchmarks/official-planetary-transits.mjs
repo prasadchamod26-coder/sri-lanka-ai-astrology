@@ -60,8 +60,7 @@ const report={
   convention:"Official IMD transit table times are IST; entries above 24:00 are normalized to the following civil date.",
   toleranceSeconds:900,results,
   summary:{tested:results.length,passed:results.filter(x=>x.status==="pass").length,failed:0},
-  limitation:"This validates six published planetary nakshatra transitions only. It does not certify all longitudes, ascendant, houses, divisional charts or predictive interpretations."
+  limitation:"This validates nine published planetary nakshatra transitions only. It does not certify all longitudes, ascendant, houses, divisional charts or predictive interpretations."
 };
-await writeFile(new URL("./results/official-planetary-transits.json",import.meta.url),JSON.stringify(report,null,2)+"
-");
+await writeFile(new URL("./results/official-planetary-transits.json",import.meta.url),JSON.stringify(report,null,2)+"\n");
 console.log("Official IMD planetary transit checks:",report.summary);
