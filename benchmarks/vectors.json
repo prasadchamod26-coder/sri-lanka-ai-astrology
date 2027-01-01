@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "timezone": "Asia/Colombo",
+  "ayanamsa": "lahiri",
+  "houseSystem": "whole_sign",
+  "note": "These are deterministic input vectors, not authoritative expected astrology outputs. Populate referenceOutputs only from licensed, independently verified sources.",
+  "cases": [
+    {
+      "id": "colombo-modern",
+      "localDateTime": "2024-03-20T12:00",
+      "latitude": 6.9271,
+      "longitude": 79.8612,
+      "place": "Colombo",
+      "timezone": "Asia/Colombo"
+    },
+    {
+      "id": "jaffna-modern",
+      "localDateTime": "2024-06-21T05:45",
+      "latitude": 9.6615,
+      "longitude": 80.0255,
+      "place": "Jaffna",
+      "timezone": "Asia/Colombo"
+    },
+    {
+      "id": "kandy-leap-day",
+      "localDateTime": "2000-02-29T23:55",
+      "latitude": 7.2906,
+      "longitude": 80.6337,
+      "place": "Kandy",
+      "timezone": "Asia/Colombo"
+    },
+    {
+      "id": "sri-lanka-old-offset",
+      "localDateTime": "1997-08-12T12:00",
+      "latitude": 6.0535,
+      "longitude": 80.221,
+      "place": "Galle",
+      "timezone": "Asia/Colombo"
+    },
+    {
+      "id": "sri-lanka-transition-eve",
+      "localDateTime": "2006-04-14T23:50",
+      "latitude": 6.0535,
+      "longitude": 80.221,
+      "place": "Galle",
+      "timezone": "Asia/Colombo"
+    },
+    {
+      "id": "sri-lanka-transition-day",
+      "localDateTime": "2006-04-15T01:10",
+      "latitude": 6.0535,
+      "longitude": 80.221,
+      "place": "Galle",
+      "timezone": "Asia/Colombo"
+    },
+    {
+      "id": "batticaloa-boundary",
+      "localDateTime": "2025-01-01T00:05",
+      "latitude": 7.731,
+      "longitude": 81.6747,
+      "place": "Batticaloa",
+      "timezone": "Asia/Colombo"
+    }
+  ],
+  "referenceOutputs": []
+}

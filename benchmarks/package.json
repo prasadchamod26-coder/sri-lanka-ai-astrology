@@ -1,0 +1,13 @@
+{
+  "name": "lanka-astrology-engine-benchmarks",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "benchmark": "node run.mjs"
+  },
+  "dependencies": {
+    "@prisri/jyotish": "1.1.15",
+    "vedic-ephemeris": "1.0.0"
+  }
+}
