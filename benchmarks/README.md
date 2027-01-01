@@ -22,7 +22,7 @@ There are 43 synthetic Sri Lankan inputs spanning 1900–2026 and 12 city coordi
 - Swiss Ephemeris 3, Lahiri sidereal, geocentric ecliptic longitude.
 - Mean and true lunar nodes are distinct; mean Ketu = mean Rahu + 180°.
 - Swiss Ephemeris is CI-only and dual-licensed AGPL-3.0-or-later or Professional License; commercial use requires legal review.
-- JPL Horizons is documented as a second source candidate, but quantity 31 frame conventions must be reconciled before numerical parity tests. See `docs/independent-reference-jpl-horizons.md`.
+- NASA/JPL Horizons is being evaluated as an independent calculation-service cross-check, **not as an independent underlying ephemeris dataset**. Swiss Ephemeris 3's default compressed ephemeris is based on JPL DE441, and Horizons currently uses DE440/441. This can test coordinate transformations, time handling and independent software paths, but does not independently validate the underlying planetary observations or dynamical solution. See `docs/independent-reference-jpl-horizons.md`.
 
 ## Limitations
 
@@ -39,5 +39,5 @@ There are 43 synthetic Sri Lankan inputs spanning 1900–2026 and 12 city coordi
 3. Independently verified rashi/nakshatra/pada transition times.
 4. Historical timezone, leap-day and ambiguous/nonexistent local-time coverage.
 5. Package and transitive dependency licence audit.
-6. Second independent reference or qualified software review.
+6. A genuinely independent published ephemeris/reference dataset or qualified software review.
 7. Only then select a replaceable production calculation adapter.
