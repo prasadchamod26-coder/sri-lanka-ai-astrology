@@ -88,10 +88,15 @@ def main() -> None:
         candidate_sidereal = float(item["candidateSiderealLongitudeAtPublished"])
         swiss_tropical_values, _ = swe.calc_ut(jd_published, BODY_IDS[item["body"]], swe.SEFLG_SWIEPH | swe.SEFLG_SPEED)
         swiss_sidereal_values, _ = swe.calc_ut(jd_published, BODY_IDS[item["body"]], FLAGS)
+        swiss_sidereal_nonut_values, _ = swe.calc_ut(
+            jd_published, BODY_IDS[item["body"]], FLAGS | swe.SEFLG_NONUT
+        )
         swiss_tropical = float(swiss_tropical_values[0] % 360.0)
         swiss_sidereal = float(swiss_sidereal_values[0] % 360.0)
+        swiss_sidereal_nonut = float(swiss_sidereal_nonut_values[0] % 360.0)
         tropical_delta_arcseconds = ((candidate_tropical - swiss_tropical + 180.0) % 360.0 - 180.0) * 3600.0
         sidereal_delta_arcseconds = ((candidate_sidereal - swiss_sidereal + 180.0) % 360.0 - 180.0) * 3600.0
+        sidereal_nonut_delta_arcseconds = ((candidate_sidereal - swiss_sidereal_nonut + 180.0) % 360.0 - 180.0) * 3600.0
         results.append({
             "id": item["id"],
             "body": item["body"],
@@ -111,6 +116,8 @@ def main() -> None:
             "candidateSiderealLongitudeAtPublished": candidate_sidereal,
             "swissSiderealLongitudeAtPublished": swiss_sidereal,
             "candidateMinusSwissSiderealArcseconds": sidereal_delta_arcseconds,
+            "swissSiderealNoNutationLongitude": swiss_sidereal_nonut,
+            "candidateMinusSwissSiderealNoNutationArcseconds": sidereal_nonut_delta_arcseconds,
             "interpretation": (
                 "candidate differs from Swiss; investigate candidate implementation"
                 if abs(candidate_ms - swiss_ms) > 60_000
@@ -141,7 +148,8 @@ def main() -> None:
               "Swiss-official(s)=", item["swissMinusOfficialSeconds"],
               "ayanamsa-delta(arcsec)=", item["candidateMinusSwissAyanamsaArcseconds"],
               "tropical-delta(arcsec)=", item["candidateMinusSwissTropicalArcseconds"],
-              "sidereal-delta(arcsec)=", item["candidateMinusSwissSiderealArcseconds"])
+              "sidereal-delta(arcsec)=", item["candidateMinusSwissSiderealArcseconds"],
+              "sidereal-no-nutation-delta(arcsec)=", item["candidateMinusSwissSiderealNoNutationArcseconds"])
 
 
 if __name__ == "__main__":
