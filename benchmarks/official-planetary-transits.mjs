@@ -33,8 +33,7 @@ const results=[];
 for(const event of events){
   const publishedMs=parseIst(event.date,event.time);
   let lo=publishedMs-3*3600000,hi=publishedMs+3*3600000;
-  assert.equal(indexAt(event.body,lo),event.from,event.id+": wrong nakshatra before published transition");
-  assert.equal(indexAt(event.body,hi),event.to,event.id+": wrong nakshatra after published transition");
+  const beforeIndex=indexAt(event.body,lo),afterIndex=indexAt(event.body,hi);\n  console.log(event.id,{expectedBefore:event.from,actualBefore:beforeIndex,expectedAfter:event.to,actualAfter:afterIndex});\n  assert.equal(beforeIndex,event.from,event.id+": wrong nakshatra before published transition");\n  assert.equal(afterIndex,event.to,event.id+": wrong nakshatra after published transition");
   while(hi-lo>1000){
     const mid=Math.floor((lo+hi)/2);
     if(indexAt(event.body,mid)===event.from) lo=mid;
