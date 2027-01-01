@@ -47,7 +47,6 @@ def nakshatra_index(timestamp_ms: int, body: str) -> int:
     return math.floor(normalize(float(values[0])) / NAKSHATRA_WIDTH) + 1
 
 
-def candidate_ayanamsa_degrees(timestamp_ms: int) -> float:
 def crossing_ms(published_ms: int, body: str, before_index: int, after_index: int) -> int:
     lo, hi = published_ms - 3 * 60 * 60 * 1000, published_ms + 3 * 60 * 60 * 1000
     actual_before = nakshatra_index(lo, body)
