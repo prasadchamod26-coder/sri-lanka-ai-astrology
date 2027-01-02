@@ -21,6 +21,12 @@ const path = require("node:path");
   assert.ok(locations.some(x => x.n[2] === "Tangalle"));
   assert.ok(locations.some(x => x.n[2] === "Okewela"));
   const jaffna = city("Jaffna");
+  const galle = city("Galle");
+  const beli = city("Beliatta");
+  const trincomalee = city("Trincomalee");
+  const comparisonCities = [colombo, jaffna, galle, beli, trincomalee];
+  assert.ok(comparisonCities.every(x => !x.shared), "major-city regression fixtures must use locality-specific coordinates");
+  assert.equal(new Set(comparisonCities.map(x => `${x.lat},${x.lon}`)).size, comparisonCities.length, "major-city coordinates must be distinct");
   assert.notEqual(colombo.lat + "," + colombo.lon, jaffna.lat + "," + jaffna.lon);
 
   const { getKundli, Observer } = require("@prisri/jyotish");
@@ -31,9 +37,15 @@ const path = require("node:path");
   });
   const colomboChart = chartAt(colombo);
   const jaffnaChart = chartAt(jaffna);
+  const galleChart = chartAt(galle);
+  const beliChart = chartAt(beli);
   const angularDifference = Math.abs(colomboChart.ascendant.longitude - jaffnaChart.ascendant.longitude);
   const wrappedDifference = Math.min(angularDifference, 360 - angularDifference);
   assert.ok(wrappedDifference > 0.05, "changing from Colombo to Jaffna must change the calculated ascendant longitude for the same birth instant");
+  for (const other of [jaffnaChart, galleChart, beliChart]) {
+    assert.ok(Math.abs(other.planets.Moon.longitude - colomboChart.planets.Moon.longitude) < 1e-8, "planetary longitude must not change when only the observer location changes");
+  }
+  assert.ok([galleChart, beliChart].some(other => Math.abs(other.ascendant.longitude - colomboChart.ascendant.longitude) > 0.01), "at least one southern-city comparison must show a location-sensitive ascendant change");
 
   const app = fs.readFileSync(path.join(__dirname, "..", "app.js"), "utf8");
   const panchanga = fs.readFileSync(path.join(__dirname, "..", "panchanga.js"), "utf8");
