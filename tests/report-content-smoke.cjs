@@ -16,6 +16,17 @@ assert.match(source, /const lifeFocus\s*=\s*\{/);
 assert.match(source, /lord=signLords\[houseSignIndex\]/);
 assert.ok(source.indexOf("const signLords=") < source.indexOf("const lifeRows="), "house rulers must be initialised before life readings are built");
 assert.match(source, /class='planet-details'/);
+assert.match(source, /දශා කාලය කියන්නේ උපන් වේලාව අනුව/);
+assert.match(source, /A dasha is a time period calculated from the birth details/);
+assert.match(source, /தசைக் காலம் என்பது பிறந்த நேரத்தின் அடிப்படையில்/);
+assert.match(source, /මෙම ග්‍රහයා සම්ප්‍රදායිකව සම්බන්ධ කරන ජීවිත අංශ/);
+assert.match(source, /Life areas traditionally linked with this planet/);
+assert.match(source, /இந்த கிரகம் பாரம்பரியமாகத் தொடர்புடைய வாழ்க்கைப் பகுதிகள்/);
+assert.match(source, /ග්‍රහයන්ගේ පිහිටීම ගණනය කිරීමට ශ්‍රී ලංකාවේ බහුලව භාවිත වන லஹிரி/);
+assert.match(source, /Planet positions use the commonly used Lahiri calculation/);
+assert.match(source, /கிரக நிலைகள் பொதுவாகப் பயன்படுத்தப்படும் லஹிரி/);
+assert.doesNotMatch(source, /Rules houses:/, "technical house-ruler list must be replaced with plain-language life areas");
+
 assert.doesNotMatch(source, /DateTimeFormat\(v==="si"\?"si-LK"/, "legacy locale month formatting must not return");
 
 const birth = new Date("1997-06-06T04:50:00.000Z");
