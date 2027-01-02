@@ -10,7 +10,7 @@ const windows = [
   {id:"ascendant-jaffna",body:"Ascendant",start:"2025-04-14T00:00:00Z",end:"2025-04-15T00:00:00Z",lat:9.6615,lon:80.0255,place:"Jaffna",strideMs:300000}
 ];
 const specs=[
-  {kind:"rashi",field:"rashiName",step:30},
+  {kind:"rashi",field:"rashi",step:30},
   {kind:"nakshatra",field:"nakshatra",step:360/27},
   {kind:"pada",field:"pada",step:360/108}
 ];
