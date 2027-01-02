@@ -39,7 +39,7 @@ if(form){
   const v=langSelect.value,chosen=placeSelect.value,t=TXT[v],needle=query.trim().toLocaleLowerCase();placeSelect.replaceChildren();
   const empty=document.createElement("option");empty.value="";empty.textContent=t.choose;placeSelect.append(empty);
   const matches=Object.entries(CITY_DATA).filter(([key,c])=>[key,...c.n,...c.d,c.pc,...(c.a||[])].filter(Boolean).join(" ").toLocaleLowerCase().includes(needle));
-  matches.slice(0,500).forEach(([key,c])=>{const o=document.createElement("option");o.value=key;o.textContent=localityLabel(c,v);placeSelect.append(o)});
+  matches.forEach(([key,c])=>{const o=document.createElement("option");o.value=key;o.textContent=localityLabel(c,v);placeSelect.append(o)});
   placeSelect.value=matches.some(([key])=>key===chosen)?chosen:"";
   placeSearch.placeholder=t.search;
   document.querySelectorAll("[data-pi]").forEach(el=>el.textContent=t[el.dataset.pi]);
@@ -67,7 +67,8 @@ if(form){
    lastRequest={date,key};
    const [year,month,day]=date.split("-").map(Number),city=CITY_DATA[key];
    const p=panchangAtSunrise({year,month,day,latitude:city.lat,longitude:city.lon,timezone:"Asia/Colombo"});
-   const heading=document.createElement("h2");heading.textContent=t.title+" · "+date+" · "+city.n[["si","ta","en"].indexOf(v)];result.append(heading);
+   const cityIndex=["si","ta","en"].indexOf(v),heading=document.createElement("h2");heading.textContent=t.title+" · "+date+" · "+city.n[cityIndex]+(city.d[cityIndex]?" · "+city.d[cityIndex]:"")+(city.pc?" · "+city.pc:"");result.append(heading);
+   const locationMeta=document.createElement("p");locationMeta.className="chart-note";locationMeta.textContent=city.lat.toFixed(5)+", "+city.lon.toFixed(5)+(city.shared?(v==="si"?" · මෙම ස්ථානය වෙනත් ප්‍රදේශ සමඟ ඛණ්ඩාංක බෙදාගනී.":v==="ta"?" · இந்த இடம் மற்ற பகுதிகளுடன் ஆயத்தொலைவுகளைப் பகிர்கிறது.":" · This locality shares coordinates with other places."):"");result.append(locationMeta);
    const grid=document.createElement("div");grid.className="panch-grid";
    addCard(grid,t.weekday,t.week[p.vaar.index]);
    const firstT=p.tithi[0];addCard(grid,t.tithi,name(v,"tithi",firstT)+" · "+t.paksha[firstT.paksha],t.until+" "+time(firstT.endsAt,date));
