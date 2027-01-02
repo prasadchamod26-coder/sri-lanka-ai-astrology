@@ -3,7 +3,9 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 (async () => {
-  const { locations } = await import("../locations.js");
+  const locationSource = fs.readFileSync(path.join(__dirname, "..", "locations.js"), "utf8");
+  const locationsStart = locationSource.indexOf("export const locations=") + "export const locations=".length;
+  const locations = JSON.parse(locationSource.slice(locationsStart, locationSource.lastIndexOf(";")));
   assert.equal(locations.length, 2173, "the bundled gazetteer should contain all source city/locality records");
   assert.equal(new Set(locations.map(x => x.id)).size, locations.length, "location IDs must be unique");
   assert.ok(locations.every(x => x.n.every(Boolean) && x.d.every(Boolean)), "every location must have Sinhala, Tamil and English names and a district");
