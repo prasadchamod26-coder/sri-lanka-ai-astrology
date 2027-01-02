@@ -1,0 +1,46 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+
+(async () => {
+  const { locations } = await import("../locations.js");
+  assert.equal(locations.length, 2170, "the bundled gazetteer should contain all source city/locality records");
+  assert.equal(new Set(locations.map(x => x.id)).size, locations.length, "location IDs must be unique");
+  assert.ok(locations.every(x => x.n.every(Boolean) && x.d.every(Boolean)), "every location must have Sinhala, Tamil and English names and a district");
+  assert.ok(locations.every(x => Number.isFinite(x.lat) && Number.isFinite(x.lon) && x.lat >= 5.8 && x.lat <= 10 && x.lon >= 79.4 && x.lon <= 82.1), "all coordinates must fall within Sri Lanka");
+  assert.ok(locations.some(x => x.shared), "locations with reused source coordinates must be identified");
+
+  const city = name => {
+    const found = locations.find(x => x.n[2] === name);
+    assert.ok(found, `missing test locality: ${name}`);
+    return found;
+  };
+  const colombo = city("Colombo");
+  const jaffna = city("Jaffna");
+  assert.notEqual(colombo.lat + "," + colombo.lon, jaffna.lat + "," + jaffna.lon);
+
+  const { getKundli, Observer } = require("@prisri/jyotish");
+  const instant = new Date("1997-06-06T04:50:00.000Z");
+  const chartAt = c => getKundli(instant, new Observer(c.lat, c.lon, 0), {
+    ayanamsa: "lahiri",
+    houseSystem: "whole_sign"
+  });
+  const colomboChart = chartAt(colombo);
+  const jaffnaChart = chartAt(jaffna);
+  const angularDifference = Math.abs(colomboChart.ascendant.longitude - jaffnaChart.ascendant.longitude);
+  const wrappedDifference = Math.min(angularDifference, 360 - angularDifference);
+  assert.ok(wrappedDifference > 0.05, "changing from Colombo to Jaffna must change the calculated ascendant longitude for the same birth instant");
+
+  const app = fs.readFileSync(path.join(__dirname, "..", "app.js"), "utf8");
+  const panchanga = fs.readFileSync(path.join(__dirname, "..", "panchanga.js"), "utf8");
+  assert.match(app, /import \{ locations \} from "\.\/locations\.js"/);
+  assert.match(app, /new Observer\(city\.lat,city\.lon,0\)/);
+  assert.match(app, /cityData\.lat\.toFixed\(5\)/);
+  assert.match(panchanga, /import \{ locations \} from "\.\/locations\.js"/);
+  assert.match(panchanga, /latitude:city\.lat,longitude:city\.lon/);
+
+  process.stdout.write(`Location gazetteer and city-sensitive chart smoke test passed: ${locations.length} locations; Colombo/Jaffna ascendant difference ${wrappedDifference.toFixed(4)} degrees.\\n`);
+})().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});
