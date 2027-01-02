@@ -99,14 +99,15 @@ def main() -> None:
         swiss_sidereal = float(swiss_sidereal_values[0] % 360.0)
         swiss_sidereal_nonut = float(swiss_sidereal_nonut_values[0] % 360.0)
         swiss_sidereal_speed_deg_per_day = float(swiss_sidereal_values[3])
+        tropical_delta_arcseconds = ((candidate_tropical - swiss_tropical + 180.0) % 360.0 - 180.0) * 3600.0
+        tropical_nonut_delta_arcseconds = ((candidate_tropical - swiss_tropical_nonut + 180.0) % 360.0 - 180.0) * 3600.0
+        sidereal_delta_arcseconds = ((candidate_sidereal - swiss_sidereal + 180.0) % 360.0 - 180.0) * 3600.0
+        sidereal_nonut_delta_arcseconds = ((candidate_sidereal - swiss_sidereal_nonut + 180.0) % 360.0 - 180.0) * 3600.0
         angular_residual_arcseconds = abs(sidereal_delta_arcseconds)
         time_equivalent_seconds = (
             angular_residual_arcseconds / 3600.0 / abs(swiss_sidereal_speed_deg_per_day) * 86400.0
             if abs(swiss_sidereal_speed_deg_per_day) > 1e-9 else None
         )
-        tropical_delta_arcseconds = ((candidate_tropical - swiss_tropical + 180.0) % 360.0 - 180.0) * 3600.0
-        tropical_nonut_delta_arcseconds = ((candidate_tropical - swiss_tropical_nonut + 180.0) % 360.0 - 180.0) * 3600.0
-        sidereal_delta_arcseconds = ((candidate_sidereal - swiss_sidereal + 180.0) % 360.0 - 180.0) * 3600.0
         sidereal_nonut_delta_arcseconds = ((candidate_sidereal - swiss_sidereal_nonut + 180.0) % 360.0 - 180.0) * 3600.0
         results.append({
             "id": item["id"],
