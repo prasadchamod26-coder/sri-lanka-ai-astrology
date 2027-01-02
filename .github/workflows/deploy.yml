@@ -5,6 +5,7 @@ on:
   pull_request:
     paths:
       - "app.js"
+      - "panchanga.js"
       - "index.html"
       - "styles.css"
       - ".github/workflows/deploy.yml"
@@ -26,6 +27,8 @@ jobs:
           node-version: 22
       - name: Validate frontend JavaScript syntax
         run: node --check app.js
+      - name: Validate Panchanga module syntax
+        run: node --check panchanga.js
   deploy:
     if: github.event_name != 'pull_request'
     needs: validate

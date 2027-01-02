@@ -21,3 +21,12 @@ Before choosing a calculation engine, compare candidates and licenses in `docs/`
 - Results are rendered in the browser. Birth name/date/time/city are not submitted to a project server, stored in local storage, or sent as calculation parameters to the package CDN. The CDN receives ordinary package requests from the browser; the package version is pinned.
 - The calculation requires an internet connection to load the package. Self-hosting/bundling the audited dependency is a follow-up hardening task.
 - This is an initial calculation feature, not final production certification. The benchmark report documents selected numerical regression coverage and known convention limitations. Astrology remains a traditional belief system, not a scientifically validated prediction method.
+
+
+## Phase 5 — Sri Lanka daily Panchanga (initial integration)
+
+- Adds a date- and city-based daily Panchanga view for the 12 supported Sri Lankan locations.
+- Uses `@grahan/vedic@1.0.1` (`MIT`) and `panchangAtSunrise()` for sunrise-labelled Vedic day spans, including Tithi, Nakshatra, Yoga, Karana, Vara, sunrise, sunset, and Rahu Kalam.
+- Uses `Asia/Colombo` for local civil dates and display times. Calculations run in the browser; birth details are not involved in this feature.
+- The selected engine is an initial candidate, not a Sri Lanka-specific accuracy certification. Panchanga traditions and local publication conventions can differ. Do not treat auspicious/inauspicious labels as scientific advice.
+- Third-party source: https://github.com/svarbhanu/grahan (MIT). The MIT copyright and permission notice must be retained in redistributed copies.
