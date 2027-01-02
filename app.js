@@ -292,7 +292,7 @@ function openBirthReport(){
  const dashaPlanetText=planet=>{
   const p=c.planets[planet];if(!p)return planet;
   const h=((p.rashi-c.ascendant.rashi+12)%12)+1,ruled=ruledHouses(planet);
-  return (planetNames[v]?.[planet]||planet)+" — "+(t.planetMeanings[planet]||"")+". "+(v==="si"?"පිහිටීම: ":v==="ta"?"அமைந்துள்ள பாவம்: ":"Placed in house ")+h+" ("+t.houseTopics[h-1]+"). "+(v==="si"?"අධිපති භாவ: ":v==="ta"?"ஆட்சி செய்யும் பாவங்கள்: ":"Rules houses: ")+(ruled.length?ruled.map(n=>t.houseTopics[n-1]).join(v==="si"?" සහ ":v==="ta"?" மற்றும் ":" and "):"—")+".";
+  return (planetNames[v]?.[planet]||planet)+" — "+(t.planetMeanings[planet]||"")+". "+(v==="si"?"පිහිටීම: ":v==="ta"?"அமைந்துள்ள பாவம்: ":"Placed in house ")+h+" ("+t.houseTopics[h-1]+"). "+(v==="si"?"අධිපති භாவ: ":v==="ta"?"இந்த கிரகம் பாரம்பரியமாகத் தொடர்புடைய வாழ்க்கைப் பகுதிகள்: ":"Life areas traditionally linked with this planet: ")+(ruled.length?ruled.map(n=>t.houseTopics[n-1]).join(v==="si"?" සහ ":v==="ta"?" மற்றும் ":" and "):"—")+".";
  };
  const futureAntars=mahas.flatMap(m=>(m.antars||[]).filter(validPeriod).map(a=>({...a,mahaPlanet:m.planet}))).filter(a=>new Date(a.startTime)>now).filter(a=>new Date(a.startTime)<=new Date(now.getTime()+2*365.25*24*60*60*1000)).sort((a,b)=>new Date(a.startTime)-new Date(b.startTime)).slice(0,8);
  const dashaTitle=v==="si"?"දැනට ක්‍රියාත්මක කාලය සහ ඉදිරි කාලය":v==="ta"?"தற்போதைய காலமும் அடுத்த காலமும்":"Your current and upcoming periods";
