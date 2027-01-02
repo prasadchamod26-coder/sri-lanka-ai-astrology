@@ -78,7 +78,7 @@ function showChart(chart,cityKey,dateValue,timeValue,v){
   addCell(tr,nakshatras[v][nakshatras.en.indexOf(p.nakshatra)]||p.nakshatra);
   addCell(tr,p.pada);
   addCell(tr,p.degree+"° "+p.minute+"'");
-  addCell(tr,p.house);
+  addCell(tr,((p.rashi-chart.ascendant.rashi+12)%12)+1);
   table.append(tr);
  });
  root.append(table);
