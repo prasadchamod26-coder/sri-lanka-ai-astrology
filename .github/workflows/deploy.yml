@@ -35,6 +35,10 @@ jobs:
         env:
           NODE_PATH: /tmp/jyotish-smoke/node_modules
         run: node tests/astro-engine-smoke.cjs
+      - name: Verify personalised report and Gregorian dates
+        env:
+          NODE_PATH: /tmp/jyotish-smoke/node_modules
+        run: node tests/report-content-smoke.cjs
   deploy:
     if: github.event_name != 'pull_request'
     needs: validate
