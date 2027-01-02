@@ -4,7 +4,7 @@ const path = require("node:path");
 
 (async () => {
   const { locations } = await import("../locations.js");
-  assert.equal(locations.length, 2170, "the bundled gazetteer should contain all source city/locality records");
+  assert.equal(locations.length, 2173, "the bundled gazetteer should contain all source city/locality records");
   assert.equal(new Set(locations.map(x => x.id)).size, locations.length, "location IDs must be unique");
   assert.ok(locations.every(x => x.n.every(Boolean) && x.d.every(Boolean)), "every location must have Sinhala, Tamil and English names and a district");
   assert.ok(locations.every(x => Number.isFinite(x.lat) && Number.isFinite(x.lon) && x.lat >= 5.8 && x.lat <= 10 && x.lon >= 79.4 && x.lon <= 82.1), "all coordinates must fall within Sri Lanka");
@@ -16,6 +16,8 @@ const path = require("node:path");
     return found;
   };
   const colombo = city("Colombo");
+  assert.ok(locations.some(x => x.n[2] === "Tangalle"));
+  assert.ok(locations.some(x => x.n[2] === "Okewela"));
   const jaffna = city("Jaffna");
   assert.notEqual(colombo.lat + "," + colombo.lon, jaffna.lat + "," + jaffna.lon);
 
