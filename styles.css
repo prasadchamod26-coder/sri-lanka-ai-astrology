@@ -12,3 +12,10 @@
 @media(max-width:650px){.chart-results{padding:35px 12px;overflow-x:auto}.planet-table{min-width:600px;font-size:.82rem}.planet-table th,.planet-table td{padding:8px}}
 
 .service-active{border-color:#b98d4e!important;box-shadow:0 0 0 1px #b98d4e33}.service-link{display:inline-block;margin-top:8px;color:#f0d39c;font-weight:700;text-decoration:none}.service-link:hover{text-decoration:underline}
+
+/* Keep the optional corrected-time label unmistakably visible on mobile and desktop. */
+.suddha-time-field{display:grid;gap:8px;min-width:0;padding:14px;background:#111d31;border:1px solid #8b7048;border-radius:10px}
+.suddha-time-field .suddha-time-label{display:block!important;color:#f0d39c!important;font-weight:700!important;font-size:1rem!important;line-height:1.6!important;visibility:visible!important;opacity:1!important}
+.suddha-time-field .suddha-time-label span{display:block!important;color:inherit!important;visibility:visible!important;opacity:1!important}
+.suddha-time-field input{width:100%;min-height:48px}
+.suddha-time-field .suddha-time-help{display:block!important;color:#f0d39c!important;font-size:.9rem!important;line-height:1.6!important;visibility:visible!important;opacity:1!important}
