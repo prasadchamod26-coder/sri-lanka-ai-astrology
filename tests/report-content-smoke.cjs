@@ -55,3 +55,9 @@ const monthNames = {
 };
 for (const months of Object.values(monthNames)) assert.equal(months.length, 12);
 process.stdout.write("Personalised report content and Gregorian month smoke test passed.\\n");
+
+assert.match(source, /buildGuidance\(\{chart:c,activeMaha,activeAntar,futureAntars\}\)/);
+assert.match(source, /ඔබේ ආර්ථිකය සහ රැකියාව සඳහා කාල මඟපෙන්වීම/);
+assert.match(source, /தற்போதைய தசைக் காலங்களின் கருப்பொருள்கள்/);
+assert.match(source, /Timing guidance for money and career/);
+assert.match(source, /දැනට පවතින ග්‍රහ කාලයට අදාළ කැමැත්තෙන් කළ හැකි ආගමික පිළිවෙත්/);
