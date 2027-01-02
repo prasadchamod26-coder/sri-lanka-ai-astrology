@@ -31,6 +31,16 @@ There are 43 synthetic Sri Lankan inputs spanning 1900–2026 and 12 city coordi
 - NASA/JPL Horizons is an independent calculation-service cross-check, not an independent underlying ephemeris dataset: Swiss Ephemeris uses compressed JPL DE441 and Horizons uses DE440/441.
 - The nine IMD planetary nakshatra transit events are independently re-timed with Swiss Ephemeris in `official-planetary-transits-swiss.py`. Compare **angular longitude residuals first**, not crossing-time offsets alone: near a planetary station, a small angular difference can translate into a large apparent time difference. The report now records the candidate-vs-Swiss sidereal residual in arcseconds, Swiss angular speed, and the time-equivalent of that angular residual at the measured speed. The diagnostic review threshold is 30 arcseconds; event-time offsets remain visible as a separate diagnostic. It does not assume Swiss and IMD use identical numerical conventions.
 
+## Sri Lanka chart accuracy gates
+
+The 43 deterministic Sri Lankan local-birth-time vectors are compared against Swiss Ephemeris 3 using Lahiri sidereal coordinates. CI now enforces:
+- Maximum angular difference of 0.01° (36 arcseconds) for each available candidate planet and the ascendant.
+- Exact agreement of derived rashi, nakshatra and pada classifications.
+- Exact agreement of derived whole-sign house numbers, using the ascendant sign and each planet's sign.
+- Complete coverage of 43 vectors and 430 compared positions (ascendant plus seven classical planets and mean Rahu/Ketu).
+
+These are numerical regression gates for the selected reference conventions, not a guarantee of accuracy for every date, coordinate, ayanamsa variant or chart system. True node output is not currently exposed by the candidate chart and is not counted as a candidate pass. The whole-sign house check validates sign-based house assignment, not every possible bhava/chalit convention.
+
 ## Limitations
 
 - Synthetic inputs are not authoritative expected charts.
@@ -43,7 +53,7 @@ There are 43 synthetic Sri Lankan inputs spanning 1900–2026 and 12 city coordi
 ## Production acceptance gates
 
 1. Stable CI and reproducible reference outputs.
-2. Independent planetary and ascendant comparisons within documented tolerances.
+2. Expanded independent planetary and ascendant comparisons within documented tolerances, including the 43-vector Sri Lanka chart gate.
 3. Multiple independently verified rashi/nakshatra/pada transition times.
 4. Historical timezone, leap-day and ambiguous/nonexistent local-time coverage.
 5. Package and transitive dependency licence audit.

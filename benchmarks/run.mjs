@@ -40,11 +40,11 @@ for (const input of vectors.cases) {
   try {
     const chart = getKundli(date, observer, { ayanamsa: "lahiri", houseSystem: "whole_sign" });
     prisri = {
-      ascendant: { longitude: normalizeLongitude(chart.ascendant), rashiName: chart.ascendant?.rashiName ?? chart.ascendant?.rashi?.name ?? null, degree: chart.ascendant?.degree ?? null, minute: chart.ascendant?.minute ?? null, keys: Object.keys(chart.ascendant ?? {}) },
+      ascendant: { longitude: normalizeLongitude(chart.ascendant), rashiName: chart.ascendant?.rashiName ?? chart.ascendant?.rashi?.name ?? null, degree: chart.ascendant?.degree ?? null, minute: chart.ascendant?.minute ?? null, nakshatra: chart.ascendant?.nakshatra ?? null, pada: chart.ascendant?.pada ?? null, keys: Object.keys(chart.ascendant ?? {}) },
       planets: Object.fromEntries(Object.entries(chart.planets ?? {}).map(([name,p]) => [name, {
         longitude: normalizeLongitude(p), rashiName: p.rashiName ?? p.rashi?.name ?? null,
         degree: p.degree ?? null, minute: p.minute ?? null,
-        nakshatra: p.nakshatra ?? null, keys: Object.keys(p ?? {})
+        nakshatra: p.nakshatra ?? null, pada: p.pada ?? null, keys: Object.keys(p ?? {})
       }]))
     };
   } catch (error) {

@@ -37,6 +37,22 @@ class SwissReferenceReportTests(unittest.TestCase):
                         self.assertGreaterEqual(value, 0)
                         self.assertLessEqual(value, 180)
 
+    def test_sri_lanka_chart_positions_meet_angular_accuracy_gate(self):
+        summary = self.report["validationSummary"]
+        self.assertEqual(summary["vectors"], 43)
+        self.assertEqual(summary["positionsCompared"], 430)
+        self.assertTrue(summary["angularPositionsWithinThreshold"], summary["maximumAngularDifferenceDegrees"])
+        self.assertLessEqual(summary["angularAcceptanceThresholdDegrees"], 0.01)
+        for name, difference in summary["maximumAngularDifferenceDegrees"].items():
+            self.assertLessEqual(difference, 0.01, f"{name} exceeds 0.01 degree")
+
+    def test_sri_lanka_chart_classifications_match_reference(self):
+        summary = self.report["validationSummary"]
+        self.assertTrue(summary["allDerivedClassificationsMatch"], summary["classificationMismatches"])
+        self.assertEqual(summary["classificationMismatches"], {
+            "rashi": 0, "nakshatra": 0, "pada": 0, "wholeSignHouse": 0
+        })
+
     def test_mean_ketu_reference_is_opposite_mean_rahu(self):
         for vector in self.report["reference"]["vectors"]:
             rahu = vector["planets"]["Rahu_mean"]["longitude"]
