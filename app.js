@@ -230,7 +230,12 @@ function openBirthReport(){
  const planetExplain=planet=>{
   const p=c.planets[planet];if(!p)return "";
   const h=((p.rashi-c.ascendant.rashi+12)%12)+1,ruled=ruledHouses(planet);
-  const dignity=v==="si"?({exalted:"උච්ච රාශියකයි (සාම්ප්‍රදායිකව ශක්තිමත් ලෙස සලකනවා)",own:"තමන්ගේම රාශියකයි (සාම්ප්‍රදායිකව ශක්තිමත් ලෙස සලකනවා)",debilitated:"නීච රාශියකයි (සාම්ප්‍රදායිකව අභියෝගාත්මක ලෙස සලකනවා)",neutral:"විශේෂ උච්ච/නීච තත්ත්වයක් ලෙස නොසලකයි"}:v==="ta"?({exalted:"உச்ச ராசியில் உள்ளது (பாரம்பரியமாக வலிமை எனக் கருதப்படுகிறது)",own:"சொந்த ராசியில் உள்ளது (பாரம்பரியமாக வலிமை எனக் கருதப்படுகிறது)",debilitated:"நீச ராசியில் உள்ளது (பாரம்பரியமாக சவாலாகக் கருதப்படுகிறது)",neutral:"சிறப்பு உச்சம் அல்லது நீசம் இல்லை"}:({exalted:"in an exaltation sign (traditionally considered strong)",own:"in its own sign (traditionally considered strong)",debilitated:"in a debilitation sign (traditionally considered challenged)",neutral:"without a special exaltation/debilitation status"}))[p.dignity]||"";
+  const dignityMap={
+   si:{exalted:"උච්ච රාශියකයි (සාම්ප්‍රදායිකව ශක්තිමත් ලෙස සලකනවා)",own:"තමන්ගේම රාශියකයි (සාම්ප්‍රදායිකව ශක්තිමත් ලෙස සලකනවා)",debilitated:"නීච රාශියකයි (සාම්ප්‍රදායිකව අභියෝගාත්මක ලෙස සලකනවා)",neutral:"විශේෂ උච්ච/නීච තත්ත්වයක් ලෙස නොසලකයි"},
+   ta:{exalted:"உச்ச ராசியில் உள்ளது (பாரம்பரியமாக வலிமை எனக் கருதப்படுகிறது)",own:"சொந்த ராசியில் உள்ளது (பாரம்பரியமாக வலிமை எனக் கருதப்படுகிறது)",debilitated:"நீச ராசியில் உள்ளது (பாரம்பரியமாக சவாலாகக் கருதப்படுகிறது)",neutral:"சிறப்பு உச்சம் அல்லது நீசம் இல்லை"},
+   en:{exalted:"in an exaltation sign (traditionally considered strong)",own:"in its own sign (traditionally considered strong)",debilitated:"in a debilitation sign (traditionally considered challenged)",neutral:"without a special exaltation/debilitation status"}
+  };
+  const dignity=dignityMap[v][p.dignity]||"";
   const flags=[p.isCombust?(v==="si"?"සූර්යයාට ඉතා ආසන්නයි":v==="ta"?"சூரியனுக்கு மிக அருகில் உள்ளது":"close to the Sun (combust)"):"",p.isRetrograde?(v==="si"?"පසුගමනයේ පෙනෙන චලනයක් ඇත":v==="ta"?"வக்கிர இயக்கம்":"appears retrograde"):""].filter(Boolean);
   return "<div class='reading'><h3>"+esc(planetNames[v]?.[planet]||planet)+" · "+esc(signList[p.rashi-1])+"</h3><p>"+esc(v==="si"?"මෙම ග්‍රහයා සම්ප්‍රදායිකව සම්බන්ධ කරන්නේ ":"This planet is traditionally associated with ")+esc(t.planetMeanings[planet])+".</p><p>"+esc(v==="si"?"ඔබේ කේන්දරයේ ":"In your chart, it is ")+esc(h+" · "+t.houseTopics[h-1])+". "+esc(v==="si"?"මෙය අධිපතිත්වය දරන භාව: ":"Houses ruled: ")+(ruled.length?ruled.join(", "):"—")+".</p><p>"+esc(dignity)+(flags.length?" · "+esc(flags.join("; ")):"")+".</p></div>";
  };
@@ -244,7 +249,7 @@ function openBirthReport(){
   const h=((p.rashi-c.ascendant.rashi+12)%12)+1,ruled=ruledHouses(planet);
   return (planetNames[v]?.[planet]||planet)+" — "+(t.planetMeanings[planet]||"")+". "+(v==="si"?"පිහිටීම: ":"Placed in house ")+h+" ("+t.houseTopics[h-1]+"). "+(v==="si"?"අධිපති භාව: ":"Rules houses: ")+(ruled.join(", ")||"—")+".";
  };
- const futureAntars=mahas.flatMap(m=>(m.antars||[]).filter(validPeriod).map(a=>({...a,mahaPlanet:m.planet}))).filter(a=>new Date(a.endTime)>now).sort((a,b)=>new Date(a.startTime)-new Date(b.startTime)).slice(0,8);
+ const futureAntars=mahas.flatMap(m=>(m.antars||[]).filter(validPeriod).map(a=>({...a,mahaPlanet:m.planet}))).filter(a=>new Date(a.startTime)>now).sort((a,b)=>new Date(a.startTime)-new Date(b.startTime)).slice(0,8);
  const dashaTitle=v==="si"?"දැනට ක්‍රියාත්මක කාලය සහ ඉදිරි කාලය":v==="ta"?"தற்போதைய காலமும் அடுத்த காலமும்":"Your current and upcoming periods";
  const dashaHtml=activeMaha&&activeAntar
  ? "<div class='highlight'><h3>"+esc(v==="si"?"දැනට ක්‍රියාත්මක ප්‍රධාන කාලය":"Current major period")+"</h3><p><b>"+esc(planetNames[v]?.[activeMaha.planet]||activeMaha.planet)+"</b> · "+formatDate(activeMaha.startTime)+" – "+formatDate(activeMaha.endTime)+"</p><p>"+esc(dashaPlanetText(activeMaha.planet))+"</p><h3>"+esc(v==="si"?"දැනට ක්‍රියාත්මක අනු කාලය":"Current sub-period")+"</h3><p><b>"+esc(planetNames[v]?.[activeAntar.planet]||activeAntar.planet)+"</b> · "+formatDate(activeAntar.startTime)+" – "+formatDate(activeAntar.endTime)+"</p><p>"+esc(dashaPlanetText(activeAntar.planet))+"</p></div>"
