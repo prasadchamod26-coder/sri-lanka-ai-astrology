@@ -224,6 +224,7 @@ function openBirthReport(){
   ? "<p>"+esc(v==="si"?"මෙම භාවවල සිටින ග්‍රහයන්: ":v==="en"?"Planets in these houses: ":"இந்த பாவங்களில் உள்ள கிரகங்கள்: ")+sensitive.map(p=>esc(p.name)+" ("+p.house+" – "+esc(p.topic)+")").join(", ")+".</p>"
   : "<p>"+esc(v==="si"?"මෙම ගණනයේදී ග්‍රහයන් 6, 8 හෝ 12 වන භාවවල සිටින බවක් නොපෙනේ. එයින් සියලු අභියෝග නැති බවක් අදහස් නොවේ.":v==="en"?"No planets appear in houses 6, 8 or 12 in this calculation. This does not mean there are no challenges.":"இந்தக் கணக்கில் 6, 8 அல்லது 12ஆம் பாவங்களில் கிரகங்கள் இல்லை. அதனால் சவால்கள் இல்லை என்று அர்த்தமல்ல.")+"</p>";
  const lifeHouses=[{house:10,title:t.lifeCareer},{house:2,title:t.lifeMoney},{house:7,title:t.lifeLove},{house:4,title:t.lifeHome},{house:5,title:t.lifeStudy}];
+ const signLords=["Mars","Venus","Mercury","Moon","Sun","Mercury","Venus","Mars","Jupiter","Saturn","Saturn","Jupiter"];
  const lifeFocus={
   si:{
    10:"රැකියාව හා වගකීම් සම්බන්ධයෙන් කතාබහ, පුහුණුව, ලිවීම, කුසලතා වර්ධනය සහ තම උත්සාහයෙන් අවස්ථා සොයාගැනීම වැදගත් තේමා ලෙස කියවිය හැකියි.",
@@ -270,7 +271,6 @@ function openBirthReport(){
  const gregorianParts=value=>Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Colombo",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date(value)).filter(p=>p.type!=="literal").map(p=>[p.type,p.value]));
  const formatDate=value=>{const p=gregorianParts(value),month=gregorianMonths[v][Number(p.month)-1],day=Number(p.day);return v==="en"?month+" "+day+", "+p.year:p.year+" "+month+" "+day;};
  const formatMonth=value=>{const p=gregorianParts(value);return p.year+" "+gregorianMonths[v][Number(p.month)-1];};
- const signLords=["Mars","Venus","Mercury","Moon","Sun","Mercury","Venus","Mars","Jupiter","Saturn","Saturn","Jupiter"];
  const ruledHouses=planet=>Array.from({length:12},(_,i)=>i+1).filter(h=>signLords[(c.ascendant.rashi+h-2)%12]===planet);
  const planetExplain=planet=>{
   const p=c.planets[planet];if(!p)return "";
