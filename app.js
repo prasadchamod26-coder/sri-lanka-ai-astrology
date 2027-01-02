@@ -115,7 +115,9 @@ document.querySelector("#birthForm").addEventListener("submit",async e=>{
   if(!chart?.ascendant||!chart?.planets?.Moon)throw new Error("Incomplete chart");
   lastChart=chart;lastInput={cityKey,dateValue,timeValue,suddhaTime};
   const observer=new Observer(city.lat,city.lon,0),asOf=new Date();
-  lastDiagnostics={asOf,mangal:checkMangalDosha(chart),gochar:getGocharAnalysis(chart,asOf,observer),getTransitPositions};
+  lastDiagnostics={asOf,mangal:checkMangalDosha(chart),getTransitPositions};
+  try{lastDiagnostics.gochar=getGocharAnalysis(chart,asOf,observer);}
+  catch(diagnosticError){console.warn("Transit diagnostic unavailable",diagnosticError);}
   showChart(chart,cityKey,dateValue,timeValue,v);
   msg.textContent=D[v].success;
  }catch(err){
