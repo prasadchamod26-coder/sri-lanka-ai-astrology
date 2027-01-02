@@ -29,9 +29,9 @@ jobs:
         with:
           node-version: 22
       - name: Validate frontend JavaScript syntax
-        run: node --check app.js
+        run: node --check --input-type=module < app.js
       - name: Validate Panchanga module syntax
-        run: node --check panchanga.js
+        run: node --check --input-type=module < panchanga.js
       - name: Install pinned astrology engine for integration checks
         run: npm install --prefix /tmp/jyotish-smoke --no-save --no-package-lock @prisri/jyotish@1.1.15
       - name: Verify birth chart, Mangal, Dasha and transit APIs
