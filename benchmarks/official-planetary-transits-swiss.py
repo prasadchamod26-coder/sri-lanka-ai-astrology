@@ -108,7 +108,6 @@ def main() -> None:
             angular_residual_arcseconds / 3600.0 / abs(swiss_sidereal_speed_deg_per_day) * 86400.0
             if abs(swiss_sidereal_speed_deg_per_day) > 1e-9 else None
         )
-        sidereal_nonut_delta_arcseconds = ((candidate_sidereal - swiss_sidereal_nonut + 180.0) % 360.0 - 180.0) * 3600.0
         results.append({
             "id": item["id"],
             "body": item["body"],
