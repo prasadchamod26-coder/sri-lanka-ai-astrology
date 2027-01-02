@@ -10,7 +10,9 @@ The browser-only location catalogue in `locations.js` is derived from:
 - Fields used: locality name, district, postcode, latitude and longitude
 - Licence supplied by the upstream repository: MIT (copyright notice: SKIDDOW, 2024)
 
-The current upstream JSON contains 2,170 locality records. The upstream README describes the dataset as 2,154 cities; therefore this application calls them **city and postal localities**, not a complete list of every village or inhabited place in Sri Lanka.
+The current upstream JSON contains 2,170 locality records. The upstream README describes the dataset as 2,154 cities; this application includes those 2,170 records plus three separately curated entries for canonical Colombo, Tangalle and Okewela (2,173 entries total). It calls them **city and postal localities**, not a complete list of every village or inhabited place in Sri Lanka.
+
+The three additional coordinate records use: Colombo (Survey Department coordinates surfaced by UNGEGN: 6.934675, 79.8428278; https://ungegn.un.org/dashboard/cities/details?id=127), Tangalle town (Mapcarta: 6.0251, 80.7949; https://mapcarta.com/Tangalle), and Okewela locality (Mapcarta: 6.1071, 80.7221; https://mapcarta.com/36324038).
 
 The source dataset contains repeated coordinates for some different locality records. The application flags those entries and shows the coordinates used, rather than pretending that every record has a unique surveyed point. For those entries, two selected localities can legitimately produce the same location-based part of a chart until better coordinates are verified.
 
