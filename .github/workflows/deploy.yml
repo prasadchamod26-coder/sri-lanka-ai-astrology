@@ -29,6 +29,12 @@ jobs:
         run: node --check app.js
       - name: Validate Panchanga module syntax
         run: node --check panchanga.js
+      - name: Install pinned astrology engine for integration checks
+        run: npm install --prefix /tmp/jyotish-smoke --no-save --no-package-lock @prisri/jyotish@1.1.15
+      - name: Verify birth chart, Mangal, Dasha and transit APIs
+        env:
+          NODE_PATH: /tmp/jyotish-smoke/node_modules
+        run: node tests/astro-engine-smoke.cjs
   deploy:
     if: github.event_name != 'pull_request'
     needs: validate
