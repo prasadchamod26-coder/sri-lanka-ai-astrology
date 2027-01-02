@@ -1,4 +1,4 @@
-import { locations } from "./locations.js";
+import { locations } from "./locations.js?v=20270102-1";
 const CITY_DATA=Object.fromEntries(locations.map(c=>[c.id,{lat:c.lat,lon:c.lon,n:c.n,d:c.d,pc:c.pc,a:c.a,shared:c.shared}]));
 const TXT={
  si:{search:"නගරය / ප්‍රදේශය සොයන්න",title:"දෛනික පංචාංගය",intro:"දිනය සහ උපන් ස්ථානය තෝරා එදින හිරු උදාවට අදාළ පංචාංග තොරතුරු බලන්න.",date:"දිනය",place:"ස්ථානය",choose:"නගරය තෝරන්න",button:"පංචාංගය බලන්න",loading:"පංචාංගය ගණනය කරමින්…",error:"ගණනය කළ නොහැක. දිනය සහ ස්ථානය පරීක්ෂා කර නැවත උත්සාහ කරන්න.",weekday:"වාරය",tithi:"තිථිය",nak:"නැකත",yoga:"යෝගය",karana:"කරණය",sunrise:"හිරු උදාව",sunset:"හිරු බැසීම",rahu:"රාහු කාලය",until:"අවසන් වේලාව",starts:"ආරම්භය",ends:"අවසානය",day:"දිවා කාලය",normal:"සාමාන්‍ය",noSun:"හිරු උදාවක් නොමැත",note:"ගණනය @grahan/vedic 1.0.1 (MIT), Lahiri පදනම. පංචාංග සම්ප්‍රදායන් අතර වෙනස්කම් තිබිය හැක; මෙය තවම ශ්‍රී ලංකාවේ නිල නැකැත් ප්‍රකාශන සමඟ සම්පූර්ණයෙන් සහතික කර නැත.",paksha:{shukla:"ශුක්ල පක්ෂය",krishna:"කෘෂ්ණ පක්ෂය"},week:["ඉරිදා","සඳුදා","අඟහරුවාදා","බදාදා","බ්‍රහස්පතින්දා","සිකුරාදා","සෙනසුරාදා"]},
