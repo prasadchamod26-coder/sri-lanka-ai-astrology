@@ -6,6 +6,9 @@ on:
     paths:
       - "app.js"
       - "panchanga.js"
+      - "locations.js"
+      - "DATA_SOURCES.md"
+      - "tests/location-data-smoke.cjs"
       - "index.html"
       - "styles.css"
       - ".github/workflows/deploy.yml"
@@ -35,6 +38,10 @@ jobs:
         env:
           NODE_PATH: /tmp/jyotish-smoke/node_modules
         run: node tests/astro-engine-smoke.cjs
+      - name: Verify Sri Lanka locality data and city-sensitive chart calculations
+        env:
+          NODE_PATH: /tmp/jyotish-smoke/node_modules
+        run: node tests/location-data-smoke.cjs
       - name: Verify personalised report and Gregorian dates
         env:
           NODE_PATH: /tmp/jyotish-smoke/node_modules
