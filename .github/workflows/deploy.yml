@@ -6,6 +6,9 @@ on:
     paths:
       - "app.js"
       - "panchanga.js"
+      - "locations.js"
+      - "DATA_SOURCES.md"
+      - "tests/location-data-smoke.cjs"
       - "index.html"
       - "styles.css"
       - ".github/workflows/deploy.yml"
@@ -26,15 +29,19 @@ jobs:
         with:
           node-version: 22
       - name: Validate frontend JavaScript syntax
-        run: node --check app.js
+        run: node --check --input-type=module < app.js
       - name: Validate Panchanga module syntax
-        run: node --check panchanga.js
+        run: node --check --input-type=module < panchanga.js
       - name: Install pinned astrology engine for integration checks
         run: npm install --prefix /tmp/jyotish-smoke --no-save --no-package-lock @prisri/jyotish@1.1.15
       - name: Verify birth chart, Mangal, Dasha and transit APIs
         env:
           NODE_PATH: /tmp/jyotish-smoke/node_modules
         run: node tests/astro-engine-smoke.cjs
+      - name: Verify Sri Lanka locality data and city-sensitive chart calculations
+        env:
+          NODE_PATH: /tmp/jyotish-smoke/node_modules
+        run: node tests/location-data-smoke.cjs
       - name: Verify personalised report and Gregorian dates
         env:
           NODE_PATH: /tmp/jyotish-smoke/node_modules

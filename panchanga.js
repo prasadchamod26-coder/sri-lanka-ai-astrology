@@ -1,21 +1,9 @@
-const CITY_DATA={
- colombo:{lat:6.9271,lon:79.8612,n:["කොළඹ","கொழும்பு","Colombo"]},
- hambantota:{lat:6.1241,lon:81.1185,n:["හම්බන්තොට","அம்பாந்தோட்டை","Hambantota"]},
- beliatta:{lat:6.048,lon:80.735,n:["බෙලිඅත්ත","பெலிஅத்த","Beliatta"]},
- jaffna:{lat:9.6615,lon:80.0255,n:["යාපනය","யாழ்ப்பாணம்","Jaffna"]},
- kandy:{lat:7.2906,lon:80.6337,n:["මහනුවර","கண்டி","Kandy"]},
- galle:{lat:6.0535,lon:80.221,n:["ගාල්ල","காலி","Galle"]},
- anuradhapura:{lat:8.3114,lon:80.4037,n:["අනුරාධපුරය","அனுராதபுரம்","Anuradhapura"]},
- trincomalee:{lat:8.5874,lon:81.2152,n:["ත්‍රිකුණාමலය","திருகோணமலை","Trincomalee"]},
- batticaloa:{lat:7.731,lon:81.6747,n:["මඩකලපුව","மட்டக்களப்பு","Batticaloa"]},
- kurunegala:{lat:7.4863,lon:80.3623,n:["කුරුණෑගල","குருநாகல்","Kurunegala"]},
- badulla:{lat:6.9934,lon:81.055,n:["බදුල්ල","பதுளை","Badulla"]},
- ratnapura:{lat:6.6828,lon:80.3992,n:["රත්නපුර","இரத்தினபுரி","Ratnapura"]}
-};
+import { locations } from "./locations.js?v=20270102-1";
+const CITY_DATA=Object.fromEntries(locations.map(c=>[c.id,{lat:c.lat,lon:c.lon,n:c.n,d:c.d,pc:c.pc,a:c.a,shared:c.shared}]));
 const TXT={
- si:{title:"දෛනික පංචාංගය",intro:"දිනය සහ උපන් ස්ථානය තෝරා එදින හිරු උදාවට අදාළ පංචාංග තොරතුරු බලන්න.",date:"දිනය",place:"ස්ථානය",choose:"නගරය තෝරන්න",button:"පංචාංගය බලන්න",loading:"පංචාංගය ගණනය කරමින්…",error:"ගණනය කළ නොහැක. දිනය සහ ස්ථානය පරීක්ෂා කර නැවත උත්සාහ කරන්න.",weekday:"වාරය",tithi:"තිථිය",nak:"නැකත",yoga:"යෝගය",karana:"කරණය",sunrise:"හිරු උදාව",sunset:"හිරු බැසීම",rahu:"රාහු කාලය",until:"අවසන් වේලාව",starts:"ආරම්භය",ends:"අවසානය",day:"දිවා කාලය",normal:"සාමාන්‍ය",noSun:"හිරු උදාවක් නොමැත",note:"ගණනය @grahan/vedic 1.0.1 (MIT), Lahiri පදනම. පංචාංග සම්ප්‍රදායන් අතර වෙනස්කම් තිබිය හැක; මෙය තවම ශ්‍රී ලංකාවේ නිල නැකැත් ප්‍රකාශන සමඟ සම්පූර්ණයෙන් සහතික කර නැත.",paksha:{shukla:"ශුක්ල පක්ෂය",krishna:"කෘෂ්ණ පක්ෂය"},week:["ඉරිදා","සඳුදා","අඟහරුවාදා","බදාදා","බ්‍රහස්පතින්දා","සිකුරාදා","සෙනසුරාදා"]},
- en:{title:"Daily Panchanga",intro:"Choose a date and Sri Lankan location to view the Panchanga at that day's sunrise.",date:"Date",place:"Location",choose:"Choose a city",button:"View Panchanga",loading:"Calculating Panchanga…",error:"Could not calculate. Check the date and location, then try again.",weekday:"Vara",tithi:"Tithi",nak:"Nakshatra",yoga:"Yoga",karana:"Karana",sunrise:"Sunrise",sunset:"Sunset",rahu:"Rahu Kalam",until:"Ends",starts:"Starts",ends:"Ends",day:"Daylight",normal:"Normal",noSun:"No sunrise",note:"Calculated with @grahan/vedic 1.0.1 (MIT), using its Lahiri-based Vedic calculations. Panchanga traditions can differ; this feature has not yet been fully certified against Sri Lankan official almanac publications.",paksha:{shukla:"Shukla Paksha",krishna:"Krishna Paksha"},week:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]},
- ta:{title:"தினசரி பஞ்சாங்கம்",intro:"தேதியையும் இலங்கை இடத்தையும் தேர்ந்தெடுத்து அன்றைய சூரிய உதய பஞ்சாங்கத்தைப் பாருங்கள்.",date:"தேதி",place:"இடம்",choose:"நகரத்தைத் தேர்ந்தெடுக்கவும்",button:"பஞ்சாங்கத்தைப் பார்க்க",loading:"பஞ்சாங்கம் கணக்கிடப்படுகிறது…",error:"கணக்கிட முடியவில்லை. தேதியையும் இடத்தையும் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.",weekday:"வாரம்",tithi:"திதி",nak:"நட்சத்திரம்",yoga:"யோகம்",karana:"கரணம்",sunrise:"சூரிய உதயம்",sunset:"சூரிய அஸ்தமனம்",rahu:"ராகு காலம்",until:"முடிவு",starts:"தொடக்கம்",ends:"முடிவு",day:"பகல் நேரம்",normal:"சாதாரணம்",noSun:"சூரிய உதயம் இல்லை",note:"@grahan/vedic 1.0.1 (MIT), லஹிரி அடிப்படையில் கணக்கிடப்பட்டது. பஞ்சாங்க மரபுகளில் வேறுபாடுகள் இருக்கலாம்; இலங்கையின் அதிகாரப்பூர்வ பஞ்சாங்கத்துடன் முழுமையாக இன்னும் சரிபார்க்கப்படவில்லை.",paksha:{shukla:"சுக்ல பக்ஷம்",krishna:"கிருஷ்ண பக்ஷம்"},week:["ஞாயிறு","திங்கள்","செவ்வாய்","புதன்","வியாழன்","வெள்ளி","சனி"]}
+ si:{search:"නගරය / ප්‍රදේශය සොයන්න",title:"දෛනික පංචාංගය",intro:"දිනය සහ උපන් ස්ථානය තෝරා එදින හිරු උදාවට අදාළ පංචාංග තොරතුරු බලන්න.",date:"දිනය",place:"ස්ථානය",choose:"නගරය තෝරන්න",button:"පංචාංගය බලන්න",loading:"පංචාංගය ගණනය කරමින්…",error:"ගණනය කළ නොහැක. දිනය සහ ස්ථානය පරීක්ෂා කර නැවත උත්සාහ කරන්න.",weekday:"වාරය",tithi:"තිථිය",nak:"නැකත",yoga:"යෝගය",karana:"කරණය",sunrise:"හිරු උදාව",sunset:"හිරු බැසීම",rahu:"රාහු කාලය",until:"අවසන් වේලාව",starts:"ආරම්භය",ends:"අවසානය",day:"දිවා කාලය",normal:"සාමාන්‍ය",noSun:"හිරු උදාවක් නොමැත",note:"ගණනය @grahan/vedic 1.0.1 (MIT), Lahiri පදනම. පංචාංග සම්ප්‍රදායන් අතර වෙනස්කම් තිබිය හැක; මෙය තවම ශ්‍රී ලංකාවේ නිල නැකැත් ප්‍රකාශන සමඟ සම්පූර්ණයෙන් සහතික කර නැත.",paksha:{shukla:"ශුක්ල පක්ෂය",krishna:"කෘෂ්ණ පක්ෂය"},week:["ඉරිදා","සඳුදා","අඟහරුවාදා","බදාදා","බ්‍රහස්පතින්දා","සිකුරාදා","සෙනසුරාදා"]},
+ en:{search:"Search city / locality",title:"Daily Panchanga",intro:"Choose a date and Sri Lankan location to view the Panchanga at that day's sunrise.",date:"Date",place:"Location",choose:"Choose a city",button:"View Panchanga",loading:"Calculating Panchanga…",error:"Could not calculate. Check the date and location, then try again.",weekday:"Vara",tithi:"Tithi",nak:"Nakshatra",yoga:"Yoga",karana:"Karana",sunrise:"Sunrise",sunset:"Sunset",rahu:"Rahu Kalam",until:"Ends",starts:"Starts",ends:"Ends",day:"Daylight",normal:"Normal",noSun:"No sunrise",note:"Calculated with @grahan/vedic 1.0.1 (MIT), using its Lahiri-based Vedic calculations. Panchanga traditions can differ; this feature has not yet been fully certified against Sri Lankan official almanac publications.",paksha:{shukla:"Shukla Paksha",krishna:"Krishna Paksha"},week:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]},
+ ta:{search:"நகரம் / பகுதியைத் தேடுங்கள்",title:"தினசரி பஞ்சாங்கம்",intro:"தேதியையும் இலங்கை இடத்தையும் தேர்ந்தெடுத்து அன்றைய சூரிய உதய பஞ்சாங்கத்தைப் பாருங்கள்.",date:"தேதி",place:"இடம்",choose:"நகரத்தைத் தேர்ந்தெடுக்கவும்",button:"பஞ்சாங்கத்தைப் பார்க்க",loading:"பஞ்சாங்கம் கணக்கிடப்படுகிறது…",error:"கணக்கிட முடியவில்லை. தேதியையும் இடத்தையும் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.",weekday:"வாரம்",tithi:"திதி",nak:"நட்சத்திரம்",yoga:"யோகம்",karana:"கரணம்",sunrise:"சூரிய உதயம்",sunset:"சூரிய அஸ்தமனம்",rahu:"ராகு காலம்",until:"முடிவு",starts:"தொடக்கம்",ends:"முடிவு",day:"பகல் நேரம்",normal:"சாதாரணம்",noSun:"சூரிய உதயம் இல்லை",note:"@grahan/vedic 1.0.1 (MIT), லஹிரி அடிப்படையில் கணக்கிடப்பட்டது. பஞ்சாங்க மரபுகளில் வேறுபாடுகள் இருக்கலாம்; இலங்கையின் அதிகாரப்பூர்வ பஞ்சாங்கத்துடன் முழுமையாக இன்னும் சரிபார்க்கப்படவில்லை.",paksha:{shukla:"சுக்ல பக்ஷம்",krishna:"கிருஷ்ண பக்ஷம்"},week:["ஞாயிறு","திங்கள்","செவ்வாய்","புதன்","வியாழன்","வெள்ளி","சனி"]}
 };
 const NAMES={
  si:{
@@ -39,15 +27,21 @@ const NAMES={
 };
 const form=document.querySelector("#panchangaForm");
 if(form){
- const langSelect=document.querySelector("#lang"),dateInput=document.querySelector("#panchDate"),placeSelect=document.querySelector("#panchPlace"),message=document.querySelector("#panchMessage"),result=document.querySelector("#panchResults");
+ const langSelect=document.querySelector("#lang"),dateInput=document.querySelector("#panchDate"),placeSelect=document.querySelector("#panchPlace"),placeSearch=document.querySelector("#panchPlaceSearch"),message=document.querySelector("#panchMessage"),result=document.querySelector("#panchResults");
  let lastRequest=null;
  const localDate=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Colombo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
  dateInput.value=localDate();
- function renderOptions(){
-  const v=langSelect.value,chosen=placeSelect.value,t=TXT[v];placeSelect.replaceChildren();
+ function localityLabel(c,v){
+  const i=["si","ta","en"].indexOf(v);
+  return (c.n[i]||c.n[2])+(c.d[i]?" · "+c.d[i]:"")+(c.pc?" · "+c.pc:"")+(c.a[i]?" · "+c.a[i]:"");
+ }
+ function renderOptions(query=placeSearch.value){
+  const v=langSelect.value,chosen=placeSelect.value,t=TXT[v],needle=query.trim().toLocaleLowerCase();placeSelect.replaceChildren();
   const empty=document.createElement("option");empty.value="";empty.textContent=t.choose;placeSelect.append(empty);
-  Object.entries(CITY_DATA).forEach(([key,c])=>{const o=document.createElement("option");o.value=key;o.textContent=c.n[["si","ta","en"].indexOf(v)];placeSelect.append(o)});
-  placeSelect.value=chosen;
+  const matches=Object.entries(CITY_DATA).filter(([key,c])=>[key,...c.n,...c.d,c.pc,...(c.a||[])].filter(Boolean).join(" ").toLocaleLowerCase().includes(needle));
+  matches.forEach(([key,c])=>{const o=document.createElement("option");o.value=key;o.textContent=localityLabel(c,v);placeSelect.append(o)});
+  placeSelect.value=matches.some(([key])=>key===chosen)?chosen:"";
+  placeSearch.placeholder=t.search;
   document.querySelectorAll("[data-pi]").forEach(el=>el.textContent=t[el.dataset.pi]);
  }
  function time(d,baseDate){if(!d)return "—";const locale=langSelect.value==="en"?"en-GB":langSelect.value==="ta"?"ta-LK":"si-LK";const clock=new Intl.DateTimeFormat(locale,{timeZone:"Asia/Colombo",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(d);const localDay=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Colombo",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);return baseDate&&localDay!==baseDate?localDay+" "+clock:clock;}
@@ -73,7 +67,8 @@ if(form){
    lastRequest={date,key};
    const [year,month,day]=date.split("-").map(Number),city=CITY_DATA[key];
    const p=panchangAtSunrise({year,month,day,latitude:city.lat,longitude:city.lon,timezone:"Asia/Colombo"});
-   const heading=document.createElement("h2");heading.textContent=t.title+" · "+date+" · "+city.n[["si","ta","en"].indexOf(v)];result.append(heading);
+   const cityIndex=["si","ta","en"].indexOf(v),heading=document.createElement("h2");heading.textContent=t.title+" · "+date+" · "+city.n[cityIndex]+(city.d[cityIndex]?" · "+city.d[cityIndex]:"")+(city.pc?" · "+city.pc:"");result.append(heading);
+   const locationMeta=document.createElement("p");locationMeta.className="chart-note";locationMeta.textContent=city.lat.toFixed(5)+", "+city.lon.toFixed(5)+(city.shared?(v==="si"?" · මෙම ස්ථානය වෙනත් ප්‍රදේශ සමඟ ඛණ්ඩාංක බෙදාගනී.":v==="ta"?" · இந்த இடம் மற்ற பகுதிகளுடன் ஆயத்தொலைவுகளைப் பகிர்கிறது.":" · This locality shares coordinates with other places."):"");result.append(locationMeta);
    const grid=document.createElement("div");grid.className="panch-grid";
    addCard(grid,t.weekday,t.week[p.vaar.index]);
    const firstT=p.tithi[0];addCard(grid,t.tithi,name(v,"tithi",firstT)+" · "+t.paksha[firstT.paksha],t.until+" "+time(firstT.endsAt,date));
@@ -90,6 +85,7 @@ if(form){
    result.hidden=false;message.textContent="";
   }catch(err){console.error("Panchanga calculation failed",err);message.textContent=t.error}
  });
+ placeSearch.addEventListener("input",()=>renderOptions());
  langSelect.addEventListener("change",()=>{renderOptions();if(lastRequest){dateInput.value=lastRequest.date;placeSelect.value=lastRequest.key;form.requestSubmit()}});
  renderOptions();
 }

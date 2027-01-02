@@ -30,3 +30,10 @@ Before choosing a calculation engine, compare candidates and licenses in `docs/`
 - Uses `Asia/Colombo` for local civil dates and display times. Calculations run in the browser; birth details are not involved in this feature.
 - The selected engine is an initial candidate, not a Sri Lanka-specific accuracy certification. Panchanga traditions and local publication conventions can differ. Do not treat auspicious/inauspicious labels as scientific advice.
 - Third-party source: https://github.com/svarbhanu/grahan (MIT). The MIT copyright and permission notice must be retained in redistributed copies.
+
+
+## Sri Lanka birth-place coverage
+
+- The birth-chart and daily Panchanga selectors use one shared, searchable Sinhala/Tamil/English catalogue of 2,173 city and postal-locality records, with district names, postcodes and coordinates.
+- Birth charts and Panchanga calculations use the selected locality's latitude and longitude; the chart screen and PDF show the coordinates used.
+- Some upstream locality records share coordinates. Those are identified in the interface because the location-based chart result may match for those records. See [DATA_SOURCES.md](DATA_SOURCES.md) for source attribution and limitations.
