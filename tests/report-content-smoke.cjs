@@ -61,3 +61,11 @@ assert.match(source, /ඔබේ ආර්ථිකය සහ රැකියා�
 assert.match(source, /தற்போதைய தசைக் காலங்களின் கருப்பொருள்கள்/);
 assert.match(source, /Timing guidance for money and career/);
 assert.match(source, /දැනට පවතින ග්‍රහ කාලයට අදාළ කැමැත්තෙන් කළ හැකි ආගමික පිළිවෙත්/);
+
+assert.match(source, /financeSupport:/, "finance periods need a distinct supportive label");
+assert.match(source, /careerSupport:/, "career periods need a distinct supportive label");
+assert.match(source, /levelText\(guidance\.current\?\.financeScore\?\?null,"finance"\)/);
+assert.match(source, /levelText\(guidance\.current\?\.careerScore\?\?null,"career"\)/);
+assert.match(source, /periodList\(guidance\.financialWindows,"finance"\)/);
+assert.match(source, /periodList\(guidance\.careerWindows,"career"\)/);
+assert.match(source, /const periodList=\(items,area\)/, "each upcoming period should include area-specific practical advice");
