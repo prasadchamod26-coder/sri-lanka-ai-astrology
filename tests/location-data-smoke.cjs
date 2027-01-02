@@ -35,10 +35,10 @@ const path = require("node:path");
 
   const app = fs.readFileSync(path.join(__dirname, "..", "app.js"), "utf8");
   const panchanga = fs.readFileSync(path.join(__dirname, "..", "panchanga.js"), "utf8");
-  assert.match(app, /import \{ locations \} from "\.\/locations\.js"/);
+  assert.match(app, /import \{ locations \} from "\.\/locations\.js\?v=20270102-1"/);
   assert.match(app, /new Observer\(city\.lat,city\.lon,0\)/);
   assert.match(app, /cityData\.lat\.toFixed\(5\)/);
-  assert.match(panchanga, /import \{ locations \} from "\.\/locations\.js"/);
+  assert.match(panchanga, /import \{ locations \} from "\.\/locations\.js\?v=20270102-1"/);
   assert.match(panchanga, /latitude:city\.lat,longitude:city\.lon/);
 
   process.stdout.write(`Location gazetteer and city-sensitive chart smoke test passed: ${locations.length} locations; Colombo/Jaffna ascendant difference ${wrappedDifference.toFixed(4)} degrees.\\n`);
