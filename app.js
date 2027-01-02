@@ -102,7 +102,7 @@ document.querySelector("#birthForm").addEventListener("submit",async e=>{
   const instant=localBirthInstant(dateValue,timeValue);
   if(suddhaTime){
    const suddhaInstant=fixedOffsetBirthInstant(dateValue,suddhaTime,330);
-   if(Math.abs(instant.getTime()-suddhaInstant.getTime())>60000){
+   if(instant.getTime()!==suddhaInstant.getTime()){
     msg.textContent=labels[v].timeMismatch;
     root.hidden=true;
     return;
