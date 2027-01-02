@@ -89,6 +89,7 @@ function showChart(chart,cityKey,dateValue,timeValue,v){
  });
  root.append(table);
  const note=document.createElement("p");note.className="chart-note";note.textContent=t.note;root.append(note);
+ const reportBtn=document.createElement("button");reportBtn.type="button";reportBtn.className="btn report-button";reportBtn.textContent=reportCopy[v].print;reportBtn.addEventListener("click",openBirthReport);root.append(reportBtn);
 }
 document.querySelector("#birthForm").addEventListener("submit",async e=>{
  e.preventDefault();
