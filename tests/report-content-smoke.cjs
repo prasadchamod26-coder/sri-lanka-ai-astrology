@@ -13,7 +13,7 @@ assert.match(source, /ta:\s*\["ஜனவரி".*"டிசம்பர்"\]/);
 assert.match(source, /const formatDate=value=>/);
 assert.match(source, /const formatMonth=value=>/);
 assert.match(source, /const lifeFocus\s*=\s*\{/);
-assert.match(source, /const lord=signLords\[houseSignIndex\]/);
+assert.match(source, /lord=signLords\[houseSignIndex\]/);
 assert.match(source, /class='planet-details'/);
 assert.doesNotMatch(source, /DateTimeFormat\(v==="si"\?"si-LK"/, "legacy locale month formatting must not return");
 
