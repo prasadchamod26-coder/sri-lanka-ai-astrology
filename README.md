@@ -34,6 +34,6 @@ Before choosing a calculation engine, compare candidates and licenses in `docs/`
 
 ## Sri Lanka birth-place coverage
 
-- The birth-chart and daily Panchanga selectors use one shared, searchable Sinhala/Tamil/English catalogue of 2,170 city and postal-locality records, with district names, postcodes and coordinates.
+- The birth-chart and daily Panchanga selectors use one shared, searchable Sinhala/Tamil/English catalogue of 2,173 city and postal-locality records, with district names, postcodes and coordinates.
 - Birth charts and Panchanga calculations use the selected locality's latitude and longitude; the chart screen and PDF show the coordinates used.
 - Some upstream locality records share coordinates. Those are identified in the interface because the location-based chart result may match for those records. See [DATA_SOURCES.md](DATA_SOURCES.md) for source attribution and limitations.
