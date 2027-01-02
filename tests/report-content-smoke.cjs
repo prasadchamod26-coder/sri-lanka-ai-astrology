@@ -1,0 +1,45 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const {
+  getKundli,
+  Observer
+} = require("@prisri/jyotish");
+
+const source = fs.readFileSync(path.join(__dirname, "..", "app.js"), "utf8");
+assert.match(source, /const gregorianMonths\s*=\s*\{/);
+assert.match(source, /si:\s*\["ජනවාරි".*"දෙසැම්බර්"\]/);
+assert.match(source, /ta:\s*\["ஜனவரி".*"டிசம்பர்"\]/);
+assert.match(source, /const formatDate=value=>/);
+assert.match(source, /const formatMonth=value=>/);
+assert.match(source, /const lifeFocus\s*=\s*\{/);
+assert.match(source, /const lord=signLords\[houseSignIndex\]/);
+assert.match(source, /class='planet-details'/);
+assert.doesNotMatch(source, /DateTimeFormat\(v==="si"\?"si-LK"/, "legacy locale month formatting must not return");
+
+const birth = new Date("1997-06-06T04:50:00.000Z");
+const chart = getKundli(birth, new Observer(6.9271, 79.8612, 0), {
+  ayanamsa: "lahiri",
+  houseSystem: "whole_sign"
+});
+const signLords = ["Mars", "Venus", "Mercury", "Moon", "Sun", "Mercury", "Venus", "Mars", "Jupiter", "Saturn", "Saturn", "Jupiter"];
+const rulerHouse = house => {
+  const houseSign = ((chart.ascendant.rashi + house - 2 + 12) % 12) + 1;
+  const ruler = signLords[houseSign - 1];
+  const planet = chart.planets[ruler];
+  assert.ok(planet, `missing ruler planet ${ruler} for house ${house}`);
+  return ((planet.rashi - chart.ascendant.rashi + 12) % 12) + 1;
+};
+assert.equal(rulerHouse(10), 3, "10th-house ruler Mars should be in the 3rd house for the reference chart");
+assert.equal(rulerHouse(2), 11, "2nd-house ruler Sun should be in the 11th house for the reference chart");
+assert.equal(rulerHouse(7), 9, "7th-house ruler Saturn should be in the 9th house for the reference chart");
+assert.equal(rulerHouse(4), 12, "4th-house ruler Venus should be in the 12th house for the reference chart");
+assert.equal(rulerHouse(5), 3, "5th-house ruler Mars should be in the 3rd house for the reference chart");
+
+const monthNames = {
+  si: ["ජනවාරි", "පෙබරවාරි", "මාර්තු", "අප්‍රේල්", "මැයි", "ජූනි", "ජූලි", "අගෝස්තු", "සැප්තැම්බර්", "ඔක්තෝබර්", "නොවැම්බර්", "දෙසැම්බර්"],
+  ta: ["ஜனவரி", "பிப்ரவரி", "மார்ச்", "ஏப்ரல்", "மே", "ஜூன்", "ஜூலை", "ஆகஸ்ட்", "செப்டம்பர்", "அக்டோபர்", "நவம்பர்", "டிசம்பர்"],
+  en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+};
+for (const months of Object.values(monthNames)) assert.equal(months.length, 12);
+process.stdout.write("Personalised report content and Gregorian month smoke test passed.\\n");
