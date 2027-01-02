@@ -36,3 +36,5 @@
 
 /* Clip the decorative hero moon so it cannot widen small mobile viewports. */
 .hero{position:relative;overflow:hidden}
+
+.report-button{margin:22px 0 4px;cursor:pointer}
