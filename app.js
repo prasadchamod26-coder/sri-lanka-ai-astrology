@@ -3,7 +3,7 @@ const sel=document.querySelector("#lang");
 const cities={
  colombo:{lat:6.9271,lon:79.8612,n:["කොළඹ","கொழும்பு","Colombo"]},
  hambantota:{lat:6.1241,lon:81.1185,n:["හම්බන්තොට","அம்பாந்தோட்டை","Hambantota"]},
- beliattA:{lat:6.048,lon:80.735,n:["බෙලිඅත්ත","பெலிஅத்த","Beliatta"]},
+ beliatta:{lat:6.048,lon:80.735,n:["බෙලිඅත්ත","பெலிஅத்த","Beliatta"]},
  jaffna:{lat:9.6615,lon:80.0255,n:["යාපනය","யாழ்ப்பாணம்","Jaffna"]},
  kandy:{lat:7.2906,lon:80.6337,n:["මහනුවර","கண்டி","Kandy"]},
  galle:{lat:6.0535,lon:80.221,n:["ගාල්ල","காலி","Galle"]},
@@ -25,6 +25,7 @@ const nakshatras={
  ta:["அசுவினி","பரணி","கார்த்திகை","ரோகிணி","மிருகசீரிடம்","திருவாதிரை","புனர்பூசம்","பூசம்","ஆயில்யம்","மகம்","பூரம்","உத்திரம்","ஹஸ்தம்","சித்திரை","சுவாதி","விசாகம்","அனுஷம்","கேட்டை","மூலம்","பூராடம்","உத்திராடம்","திருவோணம்","அவிட்டம்","சதயம்","பூரட்டாதி","உத்திரட்டாதி","ரேவதி"]
 };
 const planetNames={si:{Sun:"රවි",Moon:"චන්ද්‍ර",Mars:"කුජ",Mercury:"බුධ",Jupiter:"ගුරු",Venus:"ශුක්‍ර",Saturn:"ශනි",Rahu:"රාහු",Ketu:"කේතු"},ta:{Sun:"சூரியன்",Moon:"சந்திரன்",Mars:"செவ்வாய்",Mercury:"புதன்",Jupiter:"குரு",Venus:"சுக்கிரன்",Saturn:"சனி",Rahu:"ராகு",Ketu:"கேது"}};
+let lastChart=null,lastInput=null;
 const labels={
  si:{city:"නගරය තෝරන්න",chartTitle:"ඔබේ ජන්ම පත්‍රය",asc:"ලග්නය",sign:"රාශිය",star:"නැකත",pada:"පාදය",degree:"අංශක",planet:"ග්‍රහයා",details:"ග්‍රහ පිහිටීම්",house:"භාවය",loading:"ජන්ම පත්‍රය ගණනය කරමින්…",error:"ගණනය කිරීමේදී දෝෂයක් ඇති වුණා. දිනය, වේලාව සහ නගරය නැවත පරීක්ෂා කරන්න.",note:"ගණනය: Lahiri අයනාංශය · Whole-sign භාව ක්‍රමය. මෙය සම්ප්‍රදායික ජ්‍යෝතිෂ්‍ය අර්ථකථනයක් මිස විද්‍යාත්මක අනාවැකියක් නොවේ.",offline:"ගණනය කිරීමේ පුස්තකාලය ලබාගත නොහැක. අන්තර්ජාල සම්බන්ධතාව පරීක්ෂා කර නැවත උත්සාහ කරන්න."},
  en:{city:"Choose a city",chartTitle:"Your birth chart",asc:"Ascendant",sign:"Rashi",star:"Nakshatra",pada:"Pada",degree:"Degree",planet:"Planet",details:"Planetary positions",house:"House",loading:"Calculating your birth chart…",error:"The calculation failed. Check the date, time and city.",note:"Calculation: Lahiri ayanamsa · Whole-sign houses. This is a traditional astrological interpretation, not a scientific prediction.",offline:"The calculation library could not be loaded. Check your internet connection and try again."},
@@ -42,6 +43,7 @@ function lang(v){
  const empty=document.createElement("option");empty.value="";empty.textContent=labels[v].city;place.append(empty);
  Object.entries(cities).forEach(([key,c])=>{const o=document.createElement("option");o.value=key;o.textContent=c.n[["si","ta","en"].indexOf(v)];place.append(o)});
  place.value=chosen;
+ if(lastChart&&lastInput)showChart(lastChart,lastInput.cityKey,lastInput.dateValue,lastInput.timeValue,v);
 }
 sel.addEventListener("change",()=>lang(sel.value));
 function localBirthInstant(dateValue,timeValue){
@@ -96,6 +98,7 @@ document.querySelector("#birthForm").addEventListener("submit",async e=>{
   const instant=localBirthInstant(dateValue,timeValue),city=cities[cityKey];
   const chart=getKundli(instant,new Observer(city.lat,city.lon,0),{ayanamsa:"lahiri",houseSystem:"whole_sign"});
   if(!chart?.ascendant||!chart?.planets?.Moon)throw new Error("Incomplete chart");
+  lastChart=chart;lastInput={cityKey,dateValue,timeValue};
   showChart(chart,cityKey,dateValue,timeValue,v);
   msg.textContent=D[v].success;
  }catch(err){
