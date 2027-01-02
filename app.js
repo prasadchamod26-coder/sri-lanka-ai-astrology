@@ -388,7 +388,19 @@ async function openBirthReport(){
  const currentTransitHtml=currentTransit
  ? "<div class='highlight'><h3>"+esc(v==="si"?"දැනට ගුරු සහ සෙනසුරු සිටින තැන්":v==="ta"?"தற்போது குருவும் சனியும் இருக்கும் இடங்கள்":"Current Jupiter and Saturn positions")+"</h3><p>"+esc(v==="si"?"ගුරු: ":v==="ta"?"குரு: ":"Jupiter: ")+esc(signList[(currentTransit.Jupiter?.rashi||1)-1]||"—")+" · "+esc(v==="si"?"චන්ද්‍රයාගෙන් භාවය ":v==="ta"?"சந்திரனிலிருந்து பாவம் ":"House from Moon ")+(currentTransit.Jupiter?.houseFromMoon??"—")+" · "+esc(v==="si"?"ලග්නයෙන් ":v==="ta"?"லக்னத்திலிருந்து ":"from Ascendant ")+(currentTransit.Jupiter?.houseFromLagna??"—")+"</p><p>"+esc(v==="si"?"සෙනසුරු: ":v==="ta"?"சனி: ":"Saturn: ")+esc(signList[(currentTransit.Saturn?.rashi||1)-1]||"—")+" · "+esc(v==="si"?"චන්ද්‍රයාගෙන් භාවය ":v==="ta"?"சந்திரனிலிருந்து பாவம் ":"House from Moon ")+(currentTransit.Saturn?.houseFromMoon??"—")+" · "+esc(v==="si"?"ලග්නයෙන් ":v==="ta"?"லக்னத்திலிருந்து ":"from Ascendant ")+(currentTransit.Saturn?.houseFromLagna??"—")+"</p></div>"
  : "";
- const simpleLifeRows="<div class='simple-life-grid'>"+lifeHouses.map(x=>"<section class='simple-life-item'><h3>"+esc(x.title)+"</h3><p>"+esc(lifeFocus[v][x.house])+"</p></section>").join("")+"</div>";
+ const simpleLifeRows="<div class='simple-life-grid'>"+lifeHouses.map(x=>{
+  const signIndex=(c.ascendant.rashi+x.house-2+12)%12,lord=signLords[signIndex],lordData=c.planets[lord],lordName=planetNames[v]?.[lord]||lord;
+  const lordHouse=lordData?((lordData.rashi-c.ascendant.rashi+12)%12)+1:null;
+  const linkedTopic=lordHouse?t.houseTopics[lordHouse-1]:"";
+  const occupants=planetRows.filter(p=>p.house===x.house).map(p=>p.name);
+  const personalised=lordData
+   ? (v==="si"?"මෙම අංශයට සම්බන්ධ ග්‍රහයා "+lordName+"යි. එය "+linkedTopic+" ගැන කියන කේන්දර කොටසේ පිහිටනවා. ":v==="ta"?"இந்த வாழ்க்கைப் பகுதியுடன் தொடர்புடைய கிரகம் "+lordName+". அது "+linkedTopic+" எனக் குறிப்பிடப்படும் ஜாதகப் பகுதியில் உள்ளது. ":"The planet linked with this area is "+lordName+". It is placed in the chart area associated with "+linkedTopic+". ")
+   : "";
+  const occupantText=occupants.length
+   ? (v==="si"?"මෙම අංශයේ තවත් සලකුණු ලෙස "+occupants.join(", ")+" පෙනෙනවා.":v==="ta"?"இந்தப் பகுதியில் கூடுதல் குறியீடுகளாக "+occupants.join(", ")+" காணப்படுகின்றன.":"Additional chart indicators in this area include "+occupants.join(", ")+".")
+   : "";
+  return "<section class='simple-life-item'><h3>"+esc(x.title)+"</h3><p>"+esc(personalised+lifeFocus[v][x.house])+"</p>"+(occupantText?"<p>"+esc(occupantText)+"</p>":"")+"</section>";
+ }).join("")+"</div>";
  const currentPeriodPlain=activeMaha&&activeAntar
   ? "<div class='simple-card'><h3>"+esc(v==="si"?"දැනට ගතවන කාලය":v==="ta"?"தற்போதைய காலம்":"Current period")+"</h3><p><b>"+esc(planetNames[v]?.[activeMaha.planet]||activeMaha.planet)+"</b> · "+formatDate(activeMaha.startTime)+" – "+formatDate(activeMaha.endTime)+"</p><p>"+esc(v==="si"?"ඒ තුළ දැනට ක්‍රියාත්මක අනු කාලය: ":v==="ta"?"இதற்குள் தற்போது நடைபெறும் துணைக் காலம்: ":"Current sub-period: ")+esc(planetNames[v]?.[activeAntar.planet]||activeAntar.planet)+" · "+formatDate(activeAntar.startTime)+" – "+formatDate(activeAntar.endTime)+"</p><p class='plain-note'>"+esc(v==="si"?"මෙය ජ්‍යෝතිෂ්‍යයේ කාල වෙන් කිරීමක් පමණයි. මේ කාලය තුළ සිදුවන දේවල් සහතික කරන්නේ නැහැ.":v==="ta"?"இது ஜோதிடத்தில் காலப் பிரிப்பு மட்டுமே; நிகழ்வுகளை உறுதி செய்யாது.":"This is only an astrological timing system; it does not guarantee events.")+"</p></div>"
   : "<p>"+esc(v==="si"?"දැනට ක්‍රියාත්මක කාලය තහවුරු කරගත නොහැකි වුණා.":v==="ta"?"தற்போதைய காலத்தை உறுதிப்படுத்த முடியவில்லை.":"The current period could not be confirmed.")+"</p>";
