@@ -49,7 +49,7 @@ if(form){
   placeSelect.value=chosen;
   document.querySelectorAll("[data-pi]").forEach(el=>el.textContent=t[el.dataset.pi]);
  }
- function time(d){return d?new Intl.DateTimeFormat(langSelect.value==="en"?"en-GB":langSelect.value==="ta"?"ta-LK":"si-LK",{timeZone:"Asia/Colombo",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(d):"—"}
+ function time(d,baseDate){if(!d)return "—";const locale=langSelect.value==="en"?"en-GB":langSelect.value==="ta"?"ta-LK":"si-LK";const clock=new Intl.DateTimeFormat(locale,{timeZone:"Asia/Colombo",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(d);const localDay=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Colombo",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);return baseDate&&localDay!==baseDate?localDay+" "+clock:clock;}
  function addCard(parent,label,value,sub=""){
   const card=document.createElement("article");card.className="panch-card";
   const h=document.createElement("h3");h.textContent=label;card.append(h);
@@ -74,10 +74,10 @@ if(form){
    const heading=document.createElement("h2");heading.textContent=t.title+" · "+date+" · "+city.n[["si","ta","en"].indexOf(v)];result.append(heading);
    const grid=document.createElement("div");grid.className="panch-grid";
    addCard(grid,t.weekday,t.week[p.vaar.index]);
-   const firstT=p.tithi[0];addCard(grid,t.tithi,name(v,"tithi",firstT)+" · "+t.paksha[firstT.paksha],t.until+" "+time(firstT.endsAt));
-   const firstN=p.nakshatra[0];addCard(grid,t.nak,name(v,"nak",firstN),t.until+" "+time(firstN.endsAt)+" · Pada "+firstN.pada);
-   const firstY=p.yoga[0];addCard(grid,t.yoga,name(v,"yoga",firstY),t.until+" "+time(firstY.endsAt));
-   const firstK=p.karana[0];addCard(grid,t.karana,name(v,"karana",firstK),t.until+" "+time(firstK.endsAt));
+   const firstT=p.tithi[0];addCard(grid,t.tithi,name(v,"tithi",firstT)+" · "+t.paksha[firstT.paksha],t.until+" "+time(firstT.endsAt,date));
+   const firstN=p.nakshatra[0];addCard(grid,t.nak,name(v,"nak",firstN),t.until+" "+time(firstN.endsAt,date)+" · Pada "+firstN.pada);
+   const firstY=p.yoga[0];addCard(grid,t.yoga,name(v,"yoga",firstY),t.until+" "+time(firstY.endsAt,date));
+   const firstK=p.karana[0];addCard(grid,t.karana,name(v,"karana",firstK),t.until+" "+time(firstK.endsAt,date));
    result.append(grid);
    const sun=document.createElement("div");sun.className="panch-times";
    addCard(sun,t.sunrise,p.sunrise?time(p.sunrise):t.noSun);
