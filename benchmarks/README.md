@@ -29,7 +29,7 @@ There are 43 synthetic Sri Lankan inputs spanning 1900–2026 and 12 city coordi
 - Swiss Ephemeris is CI-only and dual-licensed AGPL-3.0-or-later or Professional License; commercial use requires legal review.
 - The official India Meteorological Department Rashtriya Panchang is used for a first published cross-check of the Moon's nakshatra boundary on 1 January 2027. It publishes Chitra ending at 17:30 IST and the Moon in Tula at sunrise. The source says these nakshatra times are geocentric and apply to all locations. This is one reference date, not a full certification. See `results/official-panchang-reference.json` and `docs/independent-reference-jpl-horizons.md`.
 - NASA/JPL Horizons is an independent calculation-service cross-check, not an independent underlying ephemeris dataset: Swiss Ephemeris uses compressed JPL DE441 and Horizons uses DE440/441.
-- The nine IMD planetary nakshatra transit events are now independently re-timed with Swiss Ephemeris in `official-planetary-transits-swiss.py`. This diagnostic compares the JS candidate, Swiss Ephemeris and published IMD event separately. It is intentionally diagnostic: it does not change acceptance thresholds or assume that Swiss and IMD use identical numerical conventions.
+- The nine IMD planetary nakshatra transit events are independently re-timed with Swiss Ephemeris in `official-planetary-transits-swiss.py`. Compare **angular longitude residuals first**, not crossing-time offsets alone: near a planetary station, a small angular difference can translate into a large apparent time difference. The report now records the candidate-vs-Swiss sidereal residual in arcseconds, Swiss angular speed, and the time-equivalent of that angular residual at the measured speed. The diagnostic review threshold is 30 arcseconds; event-time offsets remain visible as a separate diagnostic. It does not assume Swiss and IMD use identical numerical conventions.
 
 ## Limitations
 
@@ -53,3 +53,10 @@ There are 43 synthetic Sri Lankan inputs spanning 1900–2026 and 12 city coordi
 ## Licence decisions
 
 The calculation candidates currently have permissive ISC/MIT licences suitable for commercial use when notices are preserved. Swiss Ephemeris remains a CI-only reference under its AGPL/commercial dual licence. The official Panchang is a government publication; only small factual event values are retained in tests, not copied tables. Full inventory: `docs/third-party-licenses.md`.
+
+
+## Transit discrepancy investigation (2027-01-02)
+
+The first nine-event diagnostic found crossing-time offsets of several minutes for some Jupiter and Saturn events. Those offsets alone overstated the apparent position error because the planets were moving slowly around parts of the tested windows. At the published event instants, the existing run measured candidate-vs-Swiss sidereal longitude differences of approximately 2–11 arcseconds across the nine events, while Swiss-vs-IMD event-time differences remained within about 73 seconds. The updated diagnostic therefore separates angular accuracy from event-time sensitivity and flags angular residuals above 30 arcseconds for investigation.
+
+This is a benchmark-methodology correction, **not a claim that the production calculation engine has been corrected or certified**. The JS candidate still uses its own approximate Lahiri ayanamsa model and Astronomy Engine positions; broader reference coverage and exact model-convention review remain required before production approval.
