@@ -33,3 +33,6 @@
 .panch-card p{font-size:1.08rem;font-weight:600;margin:0;overflow-wrap:anywhere}
 .panch-card small{display:block;margin-top:6px;color:#bdc7d7}
 @media(max-width:650px){.panchanga-section{padding:42px 15px}.panch-grid,.panch-times{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.panch-card{padding:12px}.panch-card p{font-size:.95rem}}
+
+/* Clip the decorative hero moon so it cannot widen small mobile viewports. */
+.hero{overflow:hidden}
