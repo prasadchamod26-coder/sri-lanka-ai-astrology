@@ -40,6 +40,7 @@ const NAMES={
 const form=document.querySelector("#panchangaForm");
 if(form){
  const langSelect=document.querySelector("#lang"),dateInput=document.querySelector("#panchDate"),placeSelect=document.querySelector("#panchPlace"),message=document.querySelector("#panchMessage"),result=document.querySelector("#panchResults");
+ let lastRequest=null;
  const localDate=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Colombo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
  dateInput.value=localDate();
  function renderOptions(){
@@ -69,6 +70,7 @@ if(form){
   message.textContent=t.loading;result.hidden=true;result.replaceChildren();
   try{
    const {panchangAtSunrise}=await import("https://esm.sh/@grahan/vedic@1.0.1?bundle");
+   lastRequest={date,key};
    const [year,month,day]=date.split("-").map(Number),city=CITY_DATA[key];
    const p=panchangAtSunrise({year,month,day,latitude:city.lat,longitude:city.lon,timezone:"Asia/Colombo"});
    const heading=document.createElement("h2");heading.textContent=t.title+" · "+date+" · "+city.n[["si","ta","en"].indexOf(v)];result.append(heading);
@@ -88,6 +90,6 @@ if(form){
    result.hidden=false;message.textContent="";
   }catch(err){console.error("Panchanga calculation failed",err);message.textContent=t.error}
  });
- langSelect.addEventListener("change",renderOptions);
+ langSelect.addEventListener("change",()=>{renderOptions();if(lastRequest){dateInput.value=lastRequest.date;placeSelect.value=lastRequest.key;form.requestSubmit()}});
  renderOptions();
 }
