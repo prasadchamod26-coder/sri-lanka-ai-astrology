@@ -3,7 +3,7 @@ const sel=document.querySelector("#lang");
 const cities={
  colombo:{lat:6.9271,lon:79.8612,n:["කොළඹ","கொழும்பு","Colombo"]},
  hambantota:{lat:6.1241,lon:81.1185,n:["හම්බන්තොට","அம்பாந்தோட்டை","Hambantota"]},
- beli atta:{lat:6.048,lon:80.735,n:["බෙලිඅත්ත","பெலிஅத்த","Beliatta"]},
+ beliattA:{lat:6.048,lon:80.735,n:["බෙලිඅත්ත","பெலிஅத்த","Beliatta"]},
  jaffna:{lat:9.6615,lon:80.0255,n:["යාපනය","யாழ்ப்பாணம்","Jaffna"]},
  kandy:{lat:7.2906,lon:80.6337,n:["මහනුවර","கண்டி","Kandy"]},
  galle:{lat:6.0535,lon:80.221,n:["ගාල්ල","காலி","Galle"]},
@@ -12,7 +12,7 @@ const cities={
  batticaloa:{lat:7.731,lon:81.6747,n:["මඩකලපුව","மட்டக்களப்பு","Batticaloa"]},
  kurunegala:{lat:7.4863,lon:80.3623,n:["කුරුණෑගල","குருநாகல்","Kurunegala"]},
  badulla:{lat:6.9934,lon:81.055,n:["බදුල්ල","பதுளை","Badulla"]},
- ratnapura:{lat:6.6828,lon:80.3992,n:["රත්නபුර","இரத்தினபுரி","Ratnapura"]}
+ ratnapura:{lat:6.6828,lon:80.3992,n:["රත්නපුර","இரத்தினபுரி","Ratnapura"]}
 };
 const signs={
  en:["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"],
