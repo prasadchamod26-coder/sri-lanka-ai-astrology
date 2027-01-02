@@ -5,6 +5,7 @@ on:
   pull_request:
     paths:
       - "app.js"
+      - "panchanga.js"
       - "index.html"
       - "styles.css"
       - ".github/workflows/deploy.yml"
