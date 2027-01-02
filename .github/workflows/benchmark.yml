@@ -52,6 +52,12 @@ jobs:
       - name: Generate independent Swiss Ephemeris reference
         working-directory: benchmarks
         run: python swiss_reference.py
+      - name: Cross-check high-resolution boundary events against Swiss Ephemeris
+        working-directory: benchmarks
+        run: python boundary_reference.py
+      - name: Test Swiss boundary cross-check report
+        working-directory: benchmarks
+        run: python -m unittest test_boundary_reference.py
       - name: Diagnose official planetary transits against Swiss Ephemeris
         working-directory: benchmarks
         run: python official-planetary-transits-swiss.py
@@ -64,6 +70,7 @@ jobs:
           path: |
             benchmarks/results/latest.json
             benchmarks/results/boundary-events.json
+            benchmarks/results/boundary-reference.json
             benchmarks/results/official-panchang-reference.json
             benchmarks/results/official-planetary-transits.json
             benchmarks/results/official-planetary-transits-swiss.json

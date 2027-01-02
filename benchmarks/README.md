@@ -16,11 +16,13 @@ node official-panchang-reference.mjs
 node official-planetary-transits.mjs
 python -m pip install -r requirements-reference.txt
 python swiss_reference.py
+python boundary_reference.py
+python -m unittest test_boundary_reference.py
 python official-planetary-transits-swiss.py
 python -m unittest test_swiss_reference.py
 ```
 
-There are 43 synthetic Sri Lankan inputs spanning 1900–2026 and 12 city coordinates. The boundary harness scans selected 2025 Sun and Moon windows and bisects detected 30° rashi, 13°20′ nakshatra and 3°20′ pada transitions to 100 ms, then checks classification on either side.
+There are 43 synthetic Sri Lankan inputs spanning 1900–2026 and 12 city coordinates. The boundary harness scans selected 2025 Sun and Moon windows and three 24-hour ascendant windows (Colombo, Hambantota and Jaffna; five-minute sampling). Detected 30° rashi, 13°20′ nakshatra and 3°20′ pada transitions are bisected to 100 ms and sampled one second either side. `boundary_reference.py` independently checks the before/after classifications against Swiss Ephemeris 3 at 60 seconds either side of each candidate crossing. This is a transition-regression gate, not a full chart certification.
 
 ## Reference conventions
 
