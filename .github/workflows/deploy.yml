@@ -39,6 +39,8 @@ jobs:
         env:
           NODE_PATH: /tmp/jyotish-smoke/node_modules
         run: node tests/report-content-smoke.cjs
+      - name: Verify practical life timing guidance
+        run: node tests/report-guidance-smoke.cjs
   deploy:
     if: github.event_name != 'pull_request'
     needs: validate
