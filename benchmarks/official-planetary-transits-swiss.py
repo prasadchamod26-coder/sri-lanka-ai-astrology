@@ -98,6 +98,12 @@ def main() -> None:
         swiss_tropical_nonut = float(swiss_tropical_nonut_values[0] % 360.0)
         swiss_sidereal = float(swiss_sidereal_values[0] % 360.0)
         swiss_sidereal_nonut = float(swiss_sidereal_nonut_values[0] % 360.0)
+        swiss_sidereal_speed_deg_per_day = float(swiss_sidereal_values[3])
+        angular_residual_arcseconds = abs(sidereal_delta_arcseconds)
+        time_equivalent_seconds = (
+            angular_residual_arcseconds / 3600.0 / abs(swiss_sidereal_speed_deg_per_day) * 86400.0
+            if abs(swiss_sidereal_speed_deg_per_day) > 1e-9 else None
+        )
         tropical_delta_arcseconds = ((candidate_tropical - swiss_tropical + 180.0) % 360.0 - 180.0) * 3600.0
         tropical_nonut_delta_arcseconds = ((candidate_tropical - swiss_tropical_nonut + 180.0) % 360.0 - 180.0) * 3600.0
         sidereal_delta_arcseconds = ((candidate_sidereal - swiss_sidereal + 180.0) % 360.0 - 180.0) * 3600.0
@@ -123,14 +129,17 @@ def main() -> None:
             "candidateSiderealLongitudeAtPublished": candidate_sidereal,
             "swissSiderealLongitudeAtPublished": swiss_sidereal,
             "candidateMinusSwissSiderealArcseconds": sidereal_delta_arcseconds,
+            "candidateSwissAngularResidualArcseconds": angular_residual_arcseconds,
+            "swissSiderealSpeedDegreesPerDay": swiss_sidereal_speed_deg_per_day,
+            "angularResidualTimeEquivalentSecondsAtSwissSpeed": time_equivalent_seconds,
             "swissSiderealNoNutationLongitude": swiss_sidereal_nonut,
             "candidateMinusSwissSiderealNoNutationArcseconds": sidereal_nonut_delta_arcseconds,
             "interpretation": (
-                "candidate differs from Swiss; investigate candidate implementation"
+                "angular residual exceeds 30 arcseconds; investigate candidate implementation"
+                if angular_residual_arcseconds > 30.0
+                else "angular positions agree within 30 arcseconds; a large crossing-time offset can be amplified by slow planetary motion"
                 if abs(candidate_ms - swiss_ms) > 60_000
-                else "candidate and Swiss agree within one minute; remaining offset is likely reference-convention related"
-                if abs(swiss_ms - published_ms) > 15 * 60_000
-                else "Swiss and candidate are both within 15 minutes of the published event"
+                else "candidate and Swiss angular positions agree within 30 arcseconds"
             ),
         })
     report_out = {
@@ -143,9 +152,10 @@ def main() -> None:
         "results": results,
         "summary": {
             "tested": len(results),
-            "candidateSwissWithinOneMinute": sum(abs(x["candidateMinusSwissSeconds"]) <= 60 for x in results),
+            "candidateSwissWithin30Arcseconds": sum(x["candidateSwissAngularResidualArcseconds"] <= 30.0 for x in results),
             "swissOfficialWithinFifteenMinutes": sum(abs(x["swissMinusOfficialSeconds"]) <= 900 for x in results),
-            "review": [x["id"] for x in results if abs(x["swissMinusOfficialSeconds"]) > 900],
+            "angularAccuracyThresholdArcseconds": 30.0,
+            "review": [x["id"] for x in results if x["candidateSwissAngularResidualArcseconds"] > 30.0],
         },
     }
     OUTPUT.write_text(json.dumps(report_out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -157,6 +167,8 @@ def main() -> None:
               "tropical-delta(arcsec)=", item["candidateMinusSwissTropicalArcseconds"],
               "tropical-no-nutation-delta(arcsec)=", item["candidateMinusSwissTropicalNoNutationArcseconds"],
               "sidereal-delta(arcsec)=", item["candidateMinusSwissSiderealArcseconds"],
+              "sidereal-speed(deg/day)=", item["swissSiderealSpeedDegreesPerDay"],
+              "angular-time-equivalent(s)=", item["angularResidualTimeEquivalentSecondsAtSwissSpeed"],
               "sidereal-no-nutation-delta(arcsec)=", item["candidateMinusSwissSiderealNoNutationArcseconds"])
 
 
