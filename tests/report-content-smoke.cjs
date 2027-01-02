@@ -14,6 +14,7 @@ assert.match(source, /const formatDate=value=>/);
 assert.match(source, /const formatMonth=value=>/);
 assert.match(source, /const lifeFocus\s*=\s*\{/);
 assert.match(source, /lord=signLords\[houseSignIndex\]/);
+assert.ok(source.indexOf("const signLords=") < source.indexOf("const lifeRows="), "house rulers must be initialised before life readings are built");
 assert.match(source, /class='planet-details'/);
 assert.doesNotMatch(source, /DateTimeFormat\(v==="si"\?"si-LK"/, "legacy locale month formatting must not return");
 
